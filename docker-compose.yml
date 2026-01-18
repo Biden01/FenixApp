@@ -1,0 +1,63 @@
+services:
+  web:
+    build:
+      context: .
+      platforms:
+        - linux/amd64
+    platform: linux/amd64
+    container_name: fenix-old-web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=${DB_NAME}
+    networks:
+      - fenix-network
+
+  db:
+    image: mysql/mysql-server:5.7
+    container_name: fenix-old-db
+    restart: always
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_HOST: "%"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./abisorga_fenixcom_new_2026-01-18_14-34-59.sql:/docker-entrypoint-initdb.d/init.sql
+    command: --sql_mode="" --default-time-zone='+05:00'
+    networks:
+      - fenix-network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: fenix-old-phpmyadmin
+    restart: always
+    ports:
+      - "8082:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    depends_on:
+      - db
+    networks:
+      - fenix-network
+
+networks:
+  fenix-network:
+    driver: bridge
+
+volumes:
+  db_data:

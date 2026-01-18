@@ -1,0 +1,49 @@
+# Environment variables
+.env
+
+# Database dumps
+*.sql
+*.sql.gz
+
+# Docker volumes
+db_data/
+
+# PHP
+vendor/
+composer.lock
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# User uploads
+uploads/*
+!uploads/.gitkeep
+
+# Cache
+cache/
+*.cache
+
+# Session files
+/var/lib/php5/
+
+# Config files with sensitive data
+config.php
+db_config.php
+
+/cabinet/assets/images/avatars/*
