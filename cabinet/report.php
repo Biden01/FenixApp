@@ -4,7 +4,7 @@ $title = 'Бонусы';
 include('header.php');
 
 $user_id = 0;
-$st = mysql_escape_string($_POST['f_search']);
+$st = isset($_POST['f_search']) ? mysql_escape_string($_POST['f_search']) : '';
 $resu = mysql_query("select user_id from matrix_v where login_id=".$row['id']);
 if (mysql_num_rows($resu) > 0) {
 	$user_id = mysql_result($resu, 0);
@@ -43,20 +43,18 @@ if (mysql_num_rows($resu) > 0) {
 					
 					<div class="row">
                         <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-                            <div class="card mt-5">
-								<div class="card-header bg-success-subtle">
-									<h5>Бонусы</h5>
-								</div>
-                                <div class="card-body">
+                            <div class="card mt-4">
+								<div class="card-body">
+                                    <h5 class="card-title mb-4">История начислений</h5>
 									<div class="table-responsive">
-									<table class="table table-bordered table-hover border-success">
-										<thead class="bg-success text-white">
+									<table class="table table-hover align-middle text-nowrap">
+										<thead class="table-light">
                                             <tr>
-												<th scope="col" class="text-center">#</th>
+												<th scope="col" class="text-center rounded-start">#</th>
                                                 <th scope="col" class="text-center">ID</th>
                                                 <th scope="col" class="text-center">Сумма</th>
 												<th scope="col" class="text-center">Тип бонуса</th>
-												<th scope="col" class="text-center">Дата</th>
+												<th scope="col" class="text-center rounded-end">Дата</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -68,11 +66,11 @@ if (mysql_num_rows($resu) > 0) {
 											while ($rows = mysql_fetch_array($res)) {
 											?>
                                             <tr>
-												<td class="align-middle text-center"><?= $i++ ?></td>
+												<td class="align-middle text-center text-muted"><?= $i++ ?></td>
                                                 <td class="align-middle text-center">#<?= $rows['user_login'] ?></td>
-                                                <td class="align-middle text-center"><?= $rows['amount'] ?> QV</td>
-												<td class="align-middle text-center"><span class="badge bg-warning">Реферальный</span></td>
-												<td class="align-middle text-center"><?= $rows['sent_time'] ?></td>
+                                                <td class="align-middle text-center fw-bold text-primary"><?= $rows['amount'] ?> QV</td>
+												<td class="align-middle text-center"><span class="badge bg-warning text-dark">Реферальный</span></td>
+												<td class="align-middle text-center text-muted"><?= $rows['sent_time'] ?></td>
                                             </tr>
 											<?php
 											}
@@ -83,11 +81,11 @@ if (mysql_num_rows($resu) > 0) {
 											while ($rows = mysql_fetch_array($res)) {
 											?>
                                             <tr>
-												<td class="align-middle text-center"><?= $i++ ?></td>
-                                                <td class="align-middle text-center"><?= $row['id'] ?></td>
-                                                <td class="align-middle text-center"><?= $rows['totalsum']*$rates[$row['status2']] ?> QV</td>
+												<td class="align-middle text-center text-muted"><?= $i++ ?></td>
+                                                <td class="align-middle text-center">#<?= $row['id'] ?></td>
+                                                <td class="align-middle text-center fw-bold text-primary"><?= $rows['totalsum']*$rates[$row['status2']] ?> QV</td>
 												<td class="align-middle text-center"><span class="badge bg-success">Бинар</span></td>
-												<td class="align-middle text-center"><?= $rows['post_date'] ?></td>
+												<td class="align-middle text-center text-muted"><?= $rows['post_date'] ?></td>
                                             </tr>
 											<?php
 											}
@@ -98,11 +96,11 @@ if (mysql_num_rows($resu) > 0) {
 											while ($rows = mysql_fetch_array($res)) {
 											?>
                                             <tr>
-												<td class="align-middle text-center"><?= $i++ ?></td>
-                                                <td class="align-middle text-center"><?= $row['id'] ?></td>
-                                                <td class="align-middle text-center"><?= $rows['qv'] ?> QV</td>
+												<td class="align-middle text-center text-muted"><?= $i++ ?></td>
+                                                <td class="align-middle text-center">#<?= $row['id'] ?></td>
+                                                <td class="align-middle text-center fw-bold text-primary"><?= $rows['qv'] ?> QV</td>
 												<td class="align-middle text-center"><span class="badge bg-info">Клиентский кешбэк</span></td>
-												<td class="align-middle text-center"><?= $rows['paid_at'] ?></td>
+												<td class="align-middle text-center text-muted"><?= $rows['paid_at'] ?></td>
                                             </tr>
 											<?php
 											}

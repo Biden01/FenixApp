@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 
 <head>
   <meta charset="utf-8">
@@ -11,299 +11,1418 @@
   <!-- Favicons -->
   <link href="../assets/images/fenix_fav.png" rel="icon">
 
-  <!-- Fonts -->
+  <script>
+    // Immediately set theme to avoid flash
+    const currentTheme = localStorage.getItem('fenix-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+  </script>
+
+  <!-- Premium Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Remix Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
-  <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
+  <style>
+    /* ============================================
+       CSS VARIABLES
+    ============================================ */
+    :root {
+      /* Gold Palette */
+      --gold-light: #FFD700;
+      --gold-primary: #DAA520;
+      --gold-dark: #B8860B;
 
-  <!-- =======================================================
-  * Template Name: Green
-  * Template URL: https://bootstrapmade.com/green-free-one-page-bootstrap-template/
-  * Updated: Aug 07 2024 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+      /* Dark Theme (Default) */
+      --bg-body: #0a0a0a;
+      --bg-surface: #0f0f18;
+      --bg-surface-2: #1a1a2e;
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.7);
+      --border-color: rgba(255, 255, 255, 0.1);
+
+      --dark-900: #0a0a0a;
+      /* Keeping for backward compat */
+      --dark-800: #0f0f18;
+      /* Keeping for backward compat */
+      --dark-700: #1a1a2e;
+      /* Keeping for backward compat */
+      --dark-600: #16213e;
+      /* Keeping for backward compat */
+      --text-light: #ffffff;
+      /* Keeping for backward compat */
+      --text-muted: rgba(255, 255, 255, 0.7);
+      /* Keeping for backward compat */
+      --text-subtle: rgba(255, 255, 255, 0.5);
+      /* Keeping for backward compat */
+      --header-bg: rgba(10, 10, 10, 0.95);
+    }
+
+    [data-theme="light"] {
+      /* Premium Light Theme */
+      --bg-body: #F8F9FA;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #F3F4F6;
+      --text-primary: #111827;
+      /* Deep Charcoal */
+      --text-secondary: #4B5563;
+      /* Cool Gray */
+      --border-color: #E5E7EB;
+
+      /* Override legacy Dark vars for light mode */
+      --dark-900: #F8F9FA;
+      /* Body Main */
+      --dark-800: #FFFFFF;
+      /* Surface Main */
+      --dark-700: #F3F4F6;
+      /* Surface Alt */
+      --text-light: #111827;
+      /* Primary Text */
+      --text-muted: #4B5563;
+      /* Secondary Text */
+      --text-subtle: #9CA3AF;
+      /* Muted Text */
+      --header-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    /* Force Light Theme Overrides */
+    [data-theme="light"] .navbar {
+      background: rgba(255, 255, 255, 0.95) !important;
+      backdrop-filter: blur(10px) !important;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    [data-theme="light"] .nav-menu a {
+      color: #4B5563 !important;
+      font-weight: 600;
+    }
+
+    [data-theme="light"] .nav-menu a:hover {
+      background: rgba(218, 165, 32, 0.1);
+      color: var(--gold-primary) !important;
+    }
+
+    [data-theme="light"] .logo-text {
+      background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%);
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      background-clip: text !important;
+      font-weight: 700;
+    }
+
+    /* Hero Light Mode Overrides */
+    [data-theme="light"] .hero-overlay {
+      background: linear-gradient(180deg, rgba(248, 249, 250, 0.85) 0%, rgba(255, 255, 255, 0.95) 100%) !important;
+    }
+
+    [data-theme="light"] .hero-title {
+      background: none;
+      -webkit-text-fill-color: initial;
+      color: #111827;
+      text-shadow: none;
+    }
+
+    [data-theme="light"] .hero-title span {
+      background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    [data-theme="light"] .hero-subtitle {
+      color: #4B5563;
+      font-weight: 500;
+    }
+
+    /* Feature Cards Light Mode */
+    [data-theme="light"] .feature-card {
+      background-image: none !important;
+      background-color: #FFFFFF !important;
+      background: #FFFFFF !important;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    [data-theme="light"] .feature-card:hover {
+      border-color: rgba(218, 165, 32, 0.3);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    [data-theme="light"] .feature-card h3 {
+      color: #111827;
+    }
+
+    [data-theme="light"] .feature-card p {
+      color: #6B7280;
+    }
+
+    /* About Section Light Mode */
+    [data-theme="light"] .about {
+      background: #F3F4F6 !important;
+    }
+
+    [data-theme="light"] .about-text h2 {
+      color: #111827;
+    }
+
+    [data-theme="light"] .about-text p {
+      color: #4B5563;
+    }
+
+    [data-theme="light"] .about-list li {
+      color: #374151;
+    }
+
+    /* Footer Light Mode - keeping dark for contrast or update? 
+       Let's keep footer dark for standard landing page aesthetics, 
+       or update if user wants full light. Usually footers stay dark.
+       We will leave footer variables mapped to dark-900 which we overrode to light.
+       So we need to explicitly force footer dark if we want that, OR let it go light.
+       Let's force footer to stay dark for visual anchor.
+    */
+    [data-theme="light"] .footer {
+      background: #111827 !important;
+      /* Force dark footer */
+      color: #F9FAFB !important;
+    }
+
+    [data-theme="light"] .footer h3,
+    [data-theme="light"] .footer p,
+    [data-theme="light"] .footer-links a,
+    [data-theme="light"] .footer-contact-info li {
+      color: #D1D5DB !important;
+    }
+
+    [data-theme="light"] .copyright {
+      background: #000000 !important;
+      border-top: 1px solid #374151;
+    }
+
+
+    /* ============================================
+       GLOBAL STYLES
+    ============================================ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--dark-900);
+      color: var(--text-light);
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    /* ============================================
+       HEADER / NAVIGATION
+    ============================================ */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      transition: all 0.4s ease;
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, var(--gold-dark) 0%, var(--gold-primary) 50%, var(--gold-dark) 100%);
+      padding: 10px 0;
+    }
+
+    .topbar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .contact-info {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .contact-info a,
+    .contact-info span {
+      color: #000;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contact-info a:hover {
+      color: var(--text-light);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-links a {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 50%;
+      color: #000;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+
+    .social-links a:hover {
+      background: var(--dark-900);
+      color: var(--gold-primary);
+      transform: translateY(-2px);
+    }
+
+    .navbar {
+      background: var(--header-bg);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(218, 165, 32, 0.2);
+      padding: 16px 0;
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .navbar-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo img {
+      height: 60px;
+      filter: drop-shadow(0 0 15px rgba(218, 165, 32, 0.3));
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 50%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-menu a {
+      color: var(--text-muted);
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    .nav-menu a:hover {
+      color: var(--text-light);
+      background: rgba(218, 165, 32, 0.15);
+    }
+
+    .nav-menu .nav-btn {
+      background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-primary) 100%);
+      color: var(--text-light);
+      padding: 10px 24px;
+      border-radius: 25px;
+      font-weight: 600;
+    }
+
+    .nav-menu .nav-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(218, 165, 32, 0.4);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--gold-primary);
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* ============================================
+       HERO SECTION
+    ============================================ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 120px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.4;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, rgba(10, 10, 10, 0.7) 0%, rgba(10, 10, 10, 0.9) 100%);
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 900px;
+      padding: 0 20px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 10px 24px;
+      background: rgba(218, 165, 32, 0.15);
+      border: 1px solid rgba(218, 165, 32, 0.3);
+      border-radius: 50px;
+      color: var(--gold-primary);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      background: linear-gradient(180deg, var(--text-light) 0%, rgba(255, 255, 255, 0.8) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 40px;
+      background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-primary) 50%, var(--gold-light) 100%);
+      color: var(--dark-900);
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 30px rgba(218, 165, 32, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 40px rgba(218, 165, 32, 0.5);
+      color: var(--dark-900);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 40px;
+      background: transparent;
+      color: var(--text-light);
+      font-size: 15px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold-primary);
+      background: rgba(218, 165, 32, 0.1);
+      color: var(--text-light);
+    }
+
+    /* Floating particles */
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(218, 165, 32, 0.6);
+      border-radius: 50%;
+      animation: particleFloat 15s infinite;
+    }
+
+    .particle:nth-child(1) {
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .particle:nth-child(2) {
+      left: 20%;
+      animation-delay: 2s;
+    }
+
+    .particle:nth-child(3) {
+      left: 35%;
+      animation-delay: 4s;
+    }
+
+    .particle:nth-child(4) {
+      left: 50%;
+      animation-delay: 1s;
+    }
+
+    .particle:nth-child(5) {
+      left: 65%;
+      animation-delay: 3s;
+    }
+
+    .particle:nth-child(6) {
+      left: 80%;
+      animation-delay: 5s;
+    }
+
+    .particle:nth-child(7) {
+      left: 90%;
+      animation-delay: 2s;
+    }
+
+    @keyframes particleFloat {
+      0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      90% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-100vh) scale(1);
+        opacity: 0;
+      }
+    }
+
+    /* ============================================
+       FEATURES SECTION
+    ============================================ */
+    .features {
+      padding: 100px 0;
+      background: linear-gradient(180deg, var(--dark-900) 0%, var(--dark-800) 100%);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      padding: 8px 20px;
+      background: rgba(218, 165, 32, 0.1);
+      border: 1px solid rgba(218, 165, 32, 0.2);
+      border-radius: 50px;
+      color: var(--gold-primary);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--text-light);
+    }
+
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .feature-card {
+      background: linear-gradient(145deg, rgba(25, 25, 40, 0.8) 0%, rgba(18, 18, 30, 0.9) 100%);
+      border: 1px solid rgba(218, 165, 32, 0.15);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(218, 165, 32, 0.3);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), 0 0 30px rgba(218, 165, 32, 0.1);
+    }
+
+    .feature-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(218, 165, 32, 0.15) 0%, rgba(218, 165, 32, 0.05) 100%);
+      border-radius: 50%;
+      border: 2px solid rgba(218, 165, 32, 0.2);
+    }
+
+    .feature-icon i {
+      font-size: 32px;
+      color: var(--gold-primary);
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text-light);
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ============================================
+       ABOUT SECTION
+    ============================================ */
+    .about {
+      padding: 100px 0;
+      background: var(--dark-700);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      background: radial-gradient(circle at right, rgba(218, 165, 32, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      color: var(--text-light);
+    }
+
+    .about-text h2 span {
+      color: var(--gold-primary);
+    }
+
+    .about-text p {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .about-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 32px 0;
+    }
+
+    .about-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      color: var(--text-light);
+      font-size: 15px;
+    }
+
+    .about-list li i {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(218, 165, 32, 0.2);
+      border-radius: 50%;
+      color: var(--gold-primary);
+      font-size: 14px;
+    }
+
+    .about-image {
+      position: relative;
+    }
+
+    .about-image img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .about-image::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 100%;
+      height: 100%;
+      border: 3px solid var(--gold-primary);
+      border-radius: 20px;
+      z-index: -1;
+    }
+
+    /* ============================================
+       CTA SECTION
+    ============================================ */
+    .cta {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-primary) 50%, var(--gold-dark) 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 10;
+    }
+
+    .cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--dark-900);
+      margin-bottom: 16px;
+    }
+
+    .cta p {
+      font-size: 18px;
+      color: rgba(0, 0, 0, 0.7);
+      margin-bottom: 32px;
+    }
+
+    .cta .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 48px;
+      background: var(--dark-900);
+      color: var(--gold-primary);
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .cta .btn-dark:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+      color: var(--gold-light);
+    }
+
+    /* ============================================
+       FOOTER
+    ============================================ */
+    .footer {
+      background: linear-gradient(180deg, var(--dark-800) 0%, var(--dark-900) 100%);
+      padding: 80px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand .logo {
+      margin-bottom: 20px;
+    }
+
+    .footer-brand p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+
+    .footer-social a {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(218, 165, 32, 0.1);
+      border: 1px solid rgba(218, 165, 32, 0.2);
+      border-radius: 50%;
+      color: var(--gold-primary);
+      font-size: 18px;
+      transition: all 0.3s;
+    }
+
+    .footer-social a:hover {
+      background: var(--gold-primary);
+      color: var(--dark-900);
+      transform: translateY(-3px);
+    }
+
+    .footer-col h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-bottom: 24px;
+      position: relative;
+      padding-bottom: 12px;
+    }
+
+    .footer-col h4::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 40px;
+      height: 2px;
+      background: var(--gold-primary);
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul a {
+      color: var(--text-muted);
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+
+    .footer-col ul a:hover {
+      color: var(--gold-primary);
+      padding-left: 5px;
+    }
+
+    .footer-contact p {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .footer-contact i {
+      color: var(--gold-primary);
+      font-size: 18px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 30px;
+      text-align: center;
+      color: var(--text-subtle);
+      font-size: 14px;
+    }
+
+    .footer-bottom span {
+      color: var(--gold-primary);
+      font-weight: 600;
+    }
+
+    /* ============================================
+       RESPONSIVE
+    ============================================ */
+    @media (max-width: 992px) {
+      .nav-menu {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .hero-title {
+        font-size: 42px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .topbar-content {
+        justify-content: center;
+      }
+
+      .social-links {
+        display: none;
+      }
+
+      .hero-title {
+        font-size: 32px;
+      }
+
+      .hero-subtitle {
+        font-size: 16px;
+      }
+
+      .section-title {
+        font-size: 32px;
+      }
+
+      .about-text h2,
+      .cta h2 {
+        font-size: 32px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ============================================
+       ANIMATIONS
+    ============================================ */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fadeInUp {
+      animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .delay-1 {
+      animation-delay: 0.2s;
+    }
+
+    .delay-2 {
+      animation-delay: 0.4s;
+    }
+
+    .delay-3 {
+      animation-delay: 0.6s;
+    }
+
+    /* Theme Toggle Stability Fix */
+    [data-theme="dark"] .theme-icon-light {
+      display: none !important;
+    }
+
+    [data-theme="dark"] .theme-icon-dark {
+      display: block !important;
+    }
+
+    [data-theme="light"] .theme-icon-light {
+      display: block !important;
+    }
+
+    [data-theme="light"] .theme-icon-dark {
+      display: none !important;
+    }
+
+    #theme-toggle {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      padding: 0 !important;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    #theme-toggle:hover {
+      transform: rotate(15deg) scale(1.1);
+    }
+
+    #theme-toggle i {
+      font-size: 20px;
+      line-height: normal;
+    }
+  </style>
 </head>
 
-<body class="index-page">
-
-  <header id="header" class="header sticky-top">
-
-    <div class="topbar d-flex align-items-center accent-background">
-      <div class="container d-flex justify-content-center justify-content-md-between">
-        <div class="contact-info d-flex align-items-center">
-          <i class="bi bi-envelope d-flex align-items-center"><a href="mailto:info@fenicxint.com">info@fenicxint.com</a></i>
-          <i class="bi bi-phone d-flex align-items-center ms-4"><span>+7 707 449 5649</span></i>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="container topbar-content">
+        <div class="contact-info">
+          <a href="mailto:info@fenicxint.com">
+            <i class="ri-mail-line"></i> info@fenicxint.com
+          </a>
+          <span>
+            <i class="ri-phone-line"></i> +7 707 449 5649
+          </span>
         </div>
-        <div class="social-links d-none d-md-flex align-items-center">
-          <a href="#" class="whatsapp"><i class="bi bi-whatsapp"></i></a>
-          <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-          <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
+        <div class="social-links">
+          <a href="#"><i class="ri-whatsapp-line"></i></a>
+          <a href="#"><i class="ri-instagram-line"></i></a>
+          <a href="#"><i class="ri-facebook-fill"></i></a>
         </div>
       </div>
-    </div><!-- End Top Bar -->
-
-    <div class="branding d-flex align-items-cente">
-
-      <div class="container position-relative d-flex align-items-center justify-content-between">
-        <a href="index.html" class="logo d-flex align-items-center">
-          <!-- Uncomment the line below if you also wish to use an image logo -->
-          <img src="../assets/images/new_logo.png" width="100px" alt="">
-        </a>
-
-        <nav id="navmenu" class="navmenu">
-          <ul>
-            <li><a href="#hero" class="active">Главная</a></li>
-            <li><a href="#about">О компании</a></li>
-            <li><a href="../shop/index.php">Продукции</a></li>
-			<li><a href="#marketing">Бонусная программа</a></li>
-			<li><a href="../cabinet/login.php">Войти</a></li>
-			<li><a href="../cabinet/register.php">Регистрация</a></li>
-          </ul>
-          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-        </nav>
-
-      </div>
-
     </div>
 
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container navbar-container">
+        <a href="index.html" class="logo">
+          <img src="../assets/images/fenix_logo.png" alt="Fenix International">
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="#hero">Главная</a></li>
+          <li><a href="../shop/index.php">Продукция</a></li>
+          <li><a href="../shop/shop.php?search=Акция">Акции</a></li>
+          <li><a href="#features">Преимущества</a></li>
+          <li><a href="#about">О компании</a></li>
+          <li><a href="../cabinet/login.php">Войти</a></li>
+          <li><a href="../cabinet/register.php" class="nav-btn">Регистрация</a></li>
+          <li>
+            <button id="theme-toggle">
+              <i class="ri-sun-line theme-icon-light"></i>
+              <i class="ri-moon-line theme-icon-dark"></i>
+            </button>
+          </li>
+        </ul>
+
+        <button class="mobile-toggle">
+          <i class="ri-menu-line"></i>
+        </button>
+      </div>
+    </nav>
   </header>
 
-  <main class="main">
+  <script>
+    // Immediate theme apply to prevent flash
+    (function () {
+      const savedTheme = localStorage.getItem('fenix-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
 
+  <main>
     <!-- Hero Section -->
-    <section id="hero" class="hero section accent-background">
+    <section id="hero" class="hero">
+      <div class="hero-bg">
+        <img src="assets/img/hero-carousel/fenix_slider3.jpg" alt="">
+      </div>
+      <div class="hero-overlay"></div>
 
-      <div id="hero-carousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
-
-        <div class="carousel-item active">
-          <img src="assets/img/hero-carousel/fenix_slider3.jpg" alt="">
-          <div class="carousel-container">
-            <h2>Добро пожаловать в Fenix International</h2>
-            <p>Здоровье и успех залог счастливого будущего</p>
-            <a href="../cabinet/login.php" class="btn-get-started">Присоединиться</a>
-          </div>
-        </div><!-- End Carousel Item -->
-
-        <div class="carousel-item">
-          <img src="assets/img/hero-carousel/fenix_slider1.jpeg" alt="">
-          <div class="carousel-container">
-            <h2>Наша линейка продукции</h2>
-            <p>Открой для себя мир натуральных и органических продуктов,
-созданных для твоего здоровья и успеха!</p>
-            <a href="../shop/index.php" class="btn-get-started">Посмотреть</a>
-          </div>
-        </div><!-- End Carousel Item -->
-
-        <div class="carousel-item">
-          <img src="assets/img/hero-carousel/hero-carousel-1.jpg" alt="">
-          <div class="carousel-container">
-            <h2>Добро пожаловать</h2>
-            <p>Вступи в мир возможностей и здоровья, где твои успехи
-растут вместе с природной силой продуктов</p>
-            <a href="../cabinet/login.php" class="btn-get-started">Войти</a>
-          </div>
-        </div><!-- End Carousel Item -->
-
-        <a class="carousel-control-prev" href="#hero-carousel" role="button" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon bi bi-chevron-left" aria-hidden="true"></span>
-        </a>
-
-        <a class="carousel-control-next" href="#hero-carousel" role="button" data-bs-slide="next">
-          <span class="carousel-control-next-icon bi bi-chevron-right" aria-hidden="true"></span>
-        </a>
-
-        <ol class="carousel-indicators"></ol>
-
+      <!-- Particles -->
+      <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
       </div>
 
-    </section><!-- /Hero Section -->
+      <div class="hero-content">
+        <div class="hero-badge animate-fadeInUp">Добро пожаловать</div>
+        <h1 class="hero-title animate-fadeInUp delay-1">
+          Здоровье и <span>успех</span> — залог счастливого будущего
+        </h1>
+        <p class="hero-subtitle animate-fadeInUp delay-2">
+          Присоединяйтесь к команде успешных партнёров и создайте свой источник дохода вместе с Fenix International
+        </p>
+        <div class="hero-buttons animate-fadeInUp delay-3">
+          <a href="../cabinet/register.php" class="btn-primary">
+            <i class="ri-rocket-line"></i> Начать сейчас
+          </a>
+          <a href="#about" class="btn-secondary">
+            <i class="ri-play-circle-line"></i> Узнать больше
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <div class="section-tag">Преимущества</div>
+          <h2 class="section-title">Почему выбирают нас?</h2>
+          <p class="section-subtitle">Уникальная бонусная программа и качественная продукция</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="feature-icon">
+              <i class="ri-bookmark-line"></i>
+            </div>
+            <h3>Активаций нет</h3>
+            <p>Никаких ежемесячных активаций и обязательных покупок для поддержания статуса</p>
+          </div>
+
+          <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="feature-icon">
+              <i class="ri-verified-badge-line"></i>
+            </div>
+            <h3>Статус сохраняется</h3>
+            <p>Ваш достигнутый статус остаётся с вами навсегда и не требует подтверждения</p>
+          </div>
+
+          <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="feature-icon">
+              <i class="ri-money-dollar-circle-line"></i>
+            </div>
+            <h3>Баллы не сгорают</h3>
+            <p>Накопленные баллы QV сохраняются и используются для расчёта бонусов</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- About Section -->
-    <section id="about" class="about section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>О компании</h2>
-        <p>Наша миссия - создать условие для всех людей жить здоровую и финансово свободную жизнь</p>
-      </div><!-- End Section Title -->
-
+    <section id="about" class="about">
       <div class="container">
-
-        <div class="row gy-4">
-          <div class="col-lg-6 position-relative align-self-start" data-aos="fade-up" data-aos-delay="100">
-            
-            <a href="https://www.instagram.com/reel/DB0n_7-CCFH/?igsh=MWNnbjV5OGZ3OG13Mw==" class="glightbox pulsating-play-btn"></a>
-          </div>
-          <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="200">
-            <h3>Исламов Мурат Хасанович</h3>
-            <p class="fst-italic">
-              Основатель компании
+        <div class="about-content">
+          <div class="about-text" data-aos="fade-right">
+            <h2>Гаухар <span>Дилдабекова</span></h2>
+            <p>
+              Лидер компании Fenix International. Вдохновляющий руководитель с уникальным видением развития бизнеса.
             </p>
-            <ul>
-              <li><i class="bi bi-check2-all"></i> <span>Уроженец г. Шымкент</span></li>
-			<li><i class="bi bi-check2-all"></i> <span>Лидерские способности: умеет вдохновлять команду и вести за собой.</span></li>
-			<li><i class="bi bi-check2-all"></i> <span>Креативность: генерирует новые идеи и нестандартные решения.</span></li>
-			<li><i class="bi bi-check2-all"></i> <span>Стратегическое мышление: видит перспективы развития бизнеса.</span></li>
-			<li><i class="bi bi-check2-all"></i> <span>Создание и развитие компании с нуля.</span></li>
+            <ul class="about-list">
+              <li>
+                <i class="ri-check-line"></i>
+                Лидерские способности: умеет вдохновлять команду и вести за собой
+              </li>
+              <li>
+                <i class="ri-check-line"></i>
+                Креативность: генерирует новые идеи и нестандартные решения
+              </li>
+              <li>
+                <i class="ri-check-line"></i>
+                Стратегическое мышление: видит перспективы развития бизнеса
+              </li>
+              <li>
+                <i class="ri-check-line"></i>
+                Создание и развитие команды профессионалов
+              </li>
             </ul>
+            <a href="../cabinet/register.php" class="btn-primary">
+              <i class="ri-user-add-line"></i> Присоединиться к команде
+            </a>
+          </div>
+          <div class="about-image" data-aos="fade-left">
+            <img src="assets/img/hero-carousel/fenix_slider1.jpeg" alt="Fenix International">
           </div>
         </div>
-
       </div>
+    </section>
 
-    </section><!-- /About Section -->
-
-    <!-- Services Section -->
-    <section id="marketing" class="services section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Бонусная программа</h2>
-        <p>Узнайте больше о наших приемуществах</p>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
+    <!-- CTA Section -->
+    <section class="cta">
+      <div class="container cta-content" data-aos="zoom-in">
+        <h2>Приобретайте наши продукции</h2>
+        <p>Улучшайте своё здоровье вместе с нами и начните зарабатывать уже сегодня</p>
+        <a href="../cabinet/register.php" class="btn-dark">
+          <i class="ri-arrow-right-line"></i> Зарегистрируйтесь сейчас
+        </a>
       </div>
-
-    </section><!-- /Services Section -->
-	
-    <!-- Featured Services Section -->
-    <section id="featured-services" class="featured-services section light-background">
-
-      <div class="container">
-
-        <div class="row gy-6">
-
-          <div class="col-xl-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="100">
-            <div class="service-item position-relative">
-              <div class="icon"><i class="bi bi-bookmark-check icon"></i></div>
-              <h4><a href="" class="stretched-link">АКТИВАЦИЙ НЕТ</a></h4>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-xl-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="200">
-            <div class="service-item position-relative">
-              <div class="icon"><i class="bi bi-card-checklist icon"></i></div>
-              <h4><a href="" class="stretched-link">СТАТУС ПОДТВЕРЖДАТЬ НЕ НАДО</a></h4>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-xl-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="300">
-            <div class="service-item position-relative">
-              <div class="icon"><i class="bi bi-cash-coin icon"></i></div>
-              <h4><a href="" class="stretched-link">БАЛЛЫ НЕ СГОРАЮТ</a></h4>
-            </div>
-          </div><!-- End Service Item -->
-
-        </div>
-
-      </div>
-
-    </section><!-- /Featured Services Section -->
-
-    <!-- Call To Action Section -->
-    <section id="call-to-action" class="call-to-action section accent-background">
-
-      <div class="container">
-
-        <div class="row" data-aos="zoom-in" data-aos-delay="100">
-          <div class="col-xl-9 text-center text-xl-start">
-            <h3>Приобретайте наши продукции</h3>
-            <p>Улучшайте свое здоровье вместе с нами</p>
-          </div>
-          <div class="col-xl-3 cta-btn-container text-center">
-            <a class="cta-btn align-middle" href="../cabinet/register.php">Зарегистрируйся</a>
-          </div>
-        </div>
-
-      </div>
-
-    </section><!-- /Call To Action Section -->
-
+    </section>
   </main>
 
-  <footer id="footer" class="footer dark-background">
-
-    <div class="container footer-top">
-      <div class="row gy-4">
-        <div class="col-lg-5 col-md-12 footer-about">
-          <a href="index.html" class="logo d-flex align-items-center">
-            <span class="sitename">Fenix International</span>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="../assets/images/fenix_logo.png" alt="Fenix International" height="50">
           </a>
-          <p>Наша миссия - создать условие для всех людей жить здоровую и финансово свободную жизнь</p>
-          <div class="social-links d-flex mt-4">
-            <a href=""><i class="bi bi-whatsapp"></i></a>
-            <a href=""><i class="bi bi-instagram"></i></a>
-            <a href=""><i class="bi bi-facebook"></i></a>
+          <p>Наша миссия — создать условие для всех людей жить здоровую и финансово свободную жизнь</p>
+          <div class="footer-social">
+            <a href="#"><i class="ri-whatsapp-line"></i></a>
+            <a href="#"><i class="ri-instagram-line"></i></a>
+            <a href="#"><i class="ri-facebook-fill"></i></a>
           </div>
         </div>
 
-        <div class="col-lg-2 col-6 footer-links">
-          <h4>Полезные ссылки</h4>
+        <div class="footer-col">
+          <h4>Ссылки</h4>
           <ul>
             <li><a href="#hero">Главная</a></li>
             <li><a href="#about">О компании</a></li>
             <li><a href="../shop/index.php">Продукции</a></li>
-            <li><a href="#marketing">Бонусная программа</a></li>
+            <li><a href="#features">Преимущества</a></li>
           </ul>
         </div>
 
-        <div class="col-lg-2 col-6 footer-links">
-          <h4>Личный кабинет</h4>
+        <div class="footer-col">
+          <h4>Кабинет</h4>
           <ul>
             <li><a href="../cabinet/login.php">Войти</a></li>
             <li><a href="../cabinet/register.php">Регистрация</a></li>
-			<li><a href="../cabinet/index.php">Бэк-офис</a></li>
+            <li><a href="../cabinet/index.php">Бэк-офис</a></li>
           </ul>
         </div>
 
-        <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
-          <h4>Наши контакты</h4>
-          <p>Макатаева 127 Б, Алматы</p>
-          <p>Казахстан</p>
-          <p class="mt-4"><strong>Тел:</strong> <span>+7 707 449 5649</span></p>
-          <p><strong>Email:</strong> <span>info@fenicxint.com</span></p>
+        <div class="footer-col footer-contact">
+          <h4>Контакты</h4>
+          <p><i class="ri-map-pin-line"></i> Макатаева 127 Б, Алматы, Казахстан</p>
+          <p><i class="ri-phone-line"></i> +7 707 449 5649</p>
+          <p><i class="ri-mail-line"></i> info@fenicxint.com</p>
         </div>
+      </div>
 
+      <div class="footer-bottom">
+        <p>© 2025 <span>Fenix International</span>. Все права защищены.</p>
       </div>
     </div>
-
-    <div class="container copyright text-center mt-4">
-      <p> <span>2025</span> © <strong class="px-1 sitename">Fenix International</strong> <span>Все права защищены</span></p>
-    </div>
-
   </footer>
-
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Preloader -->
-  <div id="preloader"></div>
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
 
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
+  <script>
+    // Initialize AOS
+    AOS.init({
+      duration: 800,
+      easing: 'ease-out',
+      once: true
+    });
 
+    // Navbar scroll effect
+    window.addEventListener('scroll', function () {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile menu toggle
+    const mobileToggle = document.querySelector('.mobile-toggle');
+    const navMenu = document.querySelector('.nav-menu');
+
+    if (mobileToggle) {
+      mobileToggle.addEventListener('click', function () {
+        navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+        navMenu.style.flexDirection = 'column';
+        navMenu.style.position = 'absolute';
+        navMenu.style.top = '100%';
+        navMenu.style.left = '0';
+        navMenu.style.right = '0';
+        navMenu.style.background = 'rgba(10, 10, 10, 0.98)';
+        navMenu.style.padding = '20px';
+        navMenu.style.borderRadius = '0 0 16px 16px';
+      });
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Theme Toggle Logic
+    const themeToggleBtn = document.getElementById('theme-toggle');
+
+    // Set initial state
+    const savedTheme = localStorage.getItem('fenix-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('fenix-theme', newTheme);
+      });
+    }
+  </script>
 </body>
 
 </html>

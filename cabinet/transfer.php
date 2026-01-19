@@ -36,18 +36,18 @@ include('header.php');
 					<div class="row">
                         <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
                             <div class="card mt-5">
-								<div class="card-header bg-success-subtle">
-									<h5>Входящие переводы</h5>
+								<div class="card-header bg-transparent border-bottom border-warning border-opacity-25">
+									<h5 class="text-white mb-0">Входящие переводы</h5>
 								</div>
-                                <div class="card-body">
-									<div class="table-responsive">
-									<table class="table table-bordered table-hover border-success">
-										<thead class="bg-success text-white">
+                                <div class="card-body rounded-bottom">
+									<div class="">
+									<table class="table table-hover border-warning border-opacity-10 align-middle">
+										<thead class="table-light text-dark fw-bold">
                                             <tr>
-												<th scope="col" class="text-center">#</th>
+												<th scope="col" class="text-center rounded-start">#</th>
                                                 <th scope="col" class="text-center">ID отправителя</th>
                                                 <th scope="col" class="text-center">Сумма</th>
-												<th scope="col" class="text-center">Дата</th>
+												<th scope="col" class="text-center rounded-end">Дата</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -59,14 +59,16 @@ include('header.php');
 											while ($rows = mysql_fetch_array($res)) {
 											?>
                                             <tr>
-												<td class="align-middle text-center"><?= $i++ ?></td>
-                                                <td class="align-middle text-center">#<?= $rows['sender'] ?></td>
-                                                <td class="align-middle text-center"><?= $rows['amount'] ?> QV</td>
-												<td class="align-middle text-center"><?= $rows['sent_time'] ?></td>
+												<td class="align-middle text-center text-muted"><?= $i++ ?></td>
+                                                <td class="align-middle text-center fw-medium text-warning">#<?= $rows['sender'] ?></td>
+                                                <td class="align-middle text-center fw-bold"><?= $rows['amount'] ?> QV</td>
+												<td class="align-middle text-center text-muted"><?= $rows['sent_time'] ?></td>
                                             </tr>
 											<?php
 											}
-											}
+											} else {
+                                                echo '<tr><td colspan="4" class="text-center text-muted py-4">Нет входящих переводов</td></tr>';
+                                            }
 											?>
                                         </tbody>
                                     </table>
@@ -81,18 +83,18 @@ include('header.php');
 					<div class="row">
                         <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
                             <div class="card mt-5">
-								<div class="card-header bg-success-subtle">
-									<h5>Исходящие переводы</h5>
+								<div class="card-header bg-transparent border-bottom border-warning border-opacity-25">
+									<h5 class="text-white mb-0">Исходящие переводы</h5>
 								</div>
-                                <div class="card-body">
-									<div class="table-responsive">
-									<table class="table table-bordered table-hover border-success">
-										<thead class="bg-success text-white">
+                                <div class="card-body rounded-bottom">
+									<div class="">
+									<table class="table table-hover border-warning border-opacity-10 align-middle">
+										<thead class="table-light text-dark fw-bold">
                                             <tr>
-												<th scope="col" class="text-center">#</th>
+												<th scope="col" class="text-center rounded-start">#</th>
                                                 <th scope="col" class="text-center">ID получателя</th>
                                                 <th scope="col" class="text-center">Сумма</th>
-												<th scope="col" class="text-center">Дата</th>
+												<th scope="col" class="text-center rounded-end">Дата</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -104,14 +106,16 @@ include('header.php');
 											while ($rows = mysql_fetch_array($res)) {
 											?>
                                             <tr>
-												<td class="align-middle text-center"><?= $i++ ?></td>
-                                                <td class="align-middle text-center">#<?= $rows['receiver'] ?></td>
-                                                <td class="align-middle text-center"><?= $rows['amount'] ?> QV</td>
-												<td class="align-middle text-center"><?= $rows['sent_time'] ?></td>
+												<td class="align-middle text-center text-muted"><?= $i++ ?></td>
+                                                <td class="align-middle text-center fw-medium text-warning">#<?= $rows['receiver'] ?></td>
+                                                <td class="align-middle text-center fw-bold"><?= $rows['amount'] ?> QV</td>
+												<td class="align-middle text-center text-muted"><?= $rows['sent_time'] ?></td>
                                             </tr>
 											<?php
 											}
-											}
+											} else {
+                                                echo '<tr><td colspan="4" class="text-center text-muted py-4">Нет исходящих переводов</td></tr>';
+                                            }
 											?>
                                         </tbody>
                                     </table>

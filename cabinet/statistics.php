@@ -1,5 +1,5 @@
 <?php
-session_start();
+// session_start(); // Убрано - вызывается в header.php
 
 include('db_connect.php');
 $title = 'Статистика';

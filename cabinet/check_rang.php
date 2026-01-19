@@ -179,18 +179,7 @@ if (!empty($_GET['user_id']) || !empty($_GET['login'])) {
 
 ?>
 
-    <style>
-        body { font-family: Arial, sans-serif; font-size: 14px; padding: 20px; }
-        table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
-        th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
-        th { background: #eee; }
-        .left { background: #e8f5e9; }
-        .right { background: #e3f2fd; }
-        .error { color: red; margin-top: 10px; }
-        .box { border:1px solid #ccc; padding:10px; margin-bottom:20px; }
-        .title { font-weight:bold; margin-bottom:5px; }
-        .mono { font-family: monospace; }
-    </style>
+
 
 <div class="body-wrapper">
         <div class="container-fluid">
@@ -215,18 +204,28 @@ if (!empty($_GET['user_id']) || !empty($_GET['login'])) {
           </div>
 
           <div class="row p-2">
-<h2>Проверка личников и объемов</h2>
+    <div class="card">
+        <div class="card-body">
+            <h2 class="card-title mb-4">Проверка личников и объемов</h2>
 
-<form method="get">
-    <label>ID пользователя:
-        <input type="text" name="user_id" value="<?= isset($_GET['user_id']) ? esc($_GET['user_id']) : '' ?>">
-    </label>
-    &nbsp;или&nbsp;
-    <label>Логин:
-        <input type="text" name="login" value="<?= isset($_GET['login']) ? esc($_GET['login']) : '' ?>">
-    </label>
-    <button type="submit">Показать</button>
-</form>
+            <form method="get" class="row gap-3 align-items-end">
+                <div class="col-auto">
+                    <label class="form-label">ID пользователя:</label>
+                    <input type="text" name="user_id" class="form-control" value="<?= isset($_GET['user_id']) ? esc($_GET['user_id']) : '' ?>">
+                </div>
+                <div class="col-auto pb-2">
+                    <span>или</span>
+                </div>
+                <div class="col-auto">
+                    <label class="form-label">Логин:</label>
+                    <input type="text" name="login" class="form-control" value="<?= isset($_GET['login']) ? esc($_GET['login']) : '' ?>">
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">Показать</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
 <?php if ($userErr): ?>
     <div class="error"><?= esc($userErr) ?></div>
@@ -234,21 +233,24 @@ if (!empty($_GET['user_id']) || !empty($_GET['login'])) {
 
 <?php if ($user): ?>
 
-<div class="box">
-    <div class="title">Пользователь</div>
-    <div>ID: <span class="mono"><?= (int)$user['id'] ?></span></div>
-    <div>Логин: <span class="mono"><?= esc($user['login']) ?></span></div>
+<div class="card mb-3">
+    <div class="card-body">
+    <h5 class="card-title text-primary">Пользователь</h5>
+    <div>ID: <span class="badge bg-light text-dark border"><?= (int)$user['id'] ?></span></div>
+    <div>Логин: <span class="badge bg-light text-dark border"><?= esc($user['login']) ?></span></div>
     <div>ФИО: <?= esc($user['fio']) ?></div>
     <div>Спонсор ID: <?= (int)$user['sponsor'] ?></div>
     <div>Ранг: <?= (int)$user['rang'] ?></div>
     <div>Статус: <?= (int)$user['status'] ?> / План: <?= (int)$user['status2'] ?></div>
+    </div>
 </div>
 
 <?php if ($summary): ?>
-<div class="box">
-    <div class="title">Сводка user_rank_progress</div>
+<div class="card mb-3">
+    <div class="card-body">
+    <h5 class="card-title text-primary">Сводка user_rank_progress</h5>
     <div class="table-responsive">
-	<table class="table table-bordered table-hover border-success">
+	<table class="table table-striped table-hover border mb-0">
         <tr>
             <th>Ранг</th>
             <th>Время</th>
@@ -279,9 +281,10 @@ if (!empty($_GET['user_id']) || !empty($_GET['login'])) {
 <?php endif; ?>
 
 <?php if ($legCheck): ?>
-<div class="box">
-    <div class="title">Проверка объемов веток (lifetime, из binary_tree + m_transfer)</div>
-    <table>
+<div class="card mb-3">
+    <div class="card-body">
+    <h5 class="card-title text-primary">Проверка объемов веток (lifetime, из binary_tree + m_transfer)</h5>
+    <table class="table table-bordered">
         <tr>
             <th></th>
             <th>Расчитано (эта стр.)</th>
@@ -298,16 +301,19 @@ if (!empty($_GET['user_id']) || !empty($_GET['login'])) {
             <td><?= $summary ? (float)$summary['right_total_qv'] : '-' ?></td>
         </tr>
     </table>
-    <small>
+    <small class="text-muted">
         Если цифры слева и справа совпадают (или почти, если были старые ошибки),
         значит структура и user_rank_progress согласованы.
     </small>
+    </div>
 </div>
 <?php endif; ?>
 
-<div class="box">
-    <div class="title">Личники (direct invitees) с разбивкой по веткам</div>
-    <table>
+<div class="card mb-3">
+    <div class="card-body">
+    <h5 class="card-title text-primary">Личники (direct invitees) с разбивкой по веткам</h5>
+    <div class="table-responsive">
+    <table class="table table-bordered table-striped">
         <tr>
             <th>ID</th>
             <th>Логин</th>
@@ -357,11 +363,13 @@ if (!empty($_GET['user_id']) || !empty($_GET['login'])) {
         </tr>
         <?php endif; ?>
     </table>
-    <small>
+    </div>
+    <small class="text-muted">
         Здесь вы видите всех личников пользователя, к какой ветке они относятся,
         и сколько QV они лично сделали (по product='покупка').
         Итоги по QV и количеству можно сравнить с значениями из user_rank_progress.
     </small>
+    </div>
 </div>
 
 <?php endif; // if $user ?>

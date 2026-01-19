@@ -1,6 +1,7 @@
 <?php
 
 $title = 'Заказы';
+$tablePageLayout = true;
 include("header.php");
 $result = mysql_query("select * from users where login='".$_SESSION['login']."'");
 
@@ -76,48 +77,28 @@ jQuery( document ).ready(function( $ ) {
 			?>
 				<div class="row">
 						<div class="col-md-12">
-							<div class="card mt-5">
-								<div class="card-header bg-success-subtle">
-									<h5>Заказы</h5>
-								</div>
+							<div class="card mt-4">
 								<div class="card-body">
+                                    <h5 class="card-title mb-4"><i class="ri-shopping-bag-line me-2"></i>История заказов</h5>
 									<div class="table-responsive">
-									<table class="table table-bordered table-hover border-success">
-										<thead class="bg-success text-white">
+									<!-- Search will be auto-inserted by table-manager.js -->
+									<table id="ordersTable" class="table table-hover align-middle text-nowrap" data-table-manager='{"tableName": "orders", "itemsPerPage": 40, "searchPlaceholder": "Поиск по покупателю, телефону, городу, адресу..."}'>
+										<thead class="table-light">
 											<tr>
-												<th>Номер заказа</th>
+												<th class="rounded-start">Номер</th>
 												<th>Дата</th>
-												<th>Статус</th>
-												<th>Покупатель</th>
 												<th>Товары</th>
+												<th>Покупатель</th>
 												<th>Телефон</th>
 												<th>Город</th>
 												<th>Адрес</th>
-												<th>Действия</th>
+												<th>Статус</th>
+												<th class="rounded-end">Действия</th>
 											</tr>
 										</thead>
 										<tbody>
-											<?php
-											$statuses = ['Ждет отправки','Отправлен','Получен'];
-											if (mysql_num_rows($result2)>0) {
-												
-												while ($row2 = mysql_fetch_array($result2)) {
-													echo '<tr>';													
-													echo '<td>'.$row2['id'].'</td>';
-													echo '<td>'.$row2['paid_time'].'</td>';
-													echo '<td>'.$goods[$row2['status2']].'</td>';
-													echo '<td>'.$row2['fio'].'</td>';
-													echo '<td>'.$row2['phone'].'</td>';
-													echo '<td>'.$row2['city'].'</td>';
-													echo '<td>'.$row2['address'].'</td>';
-													echo '<td>'.$statuses[$row2['goods']].'</td>';								
-													if ($_SESSION['login'] == 'admin') echo '<td><button type="submit" class="btn btn-warning withdr" id="'.$row2['id'].'btn" data-id="'.$row2['id'].'" data-status="1" '.(($row2['goods']>=1)?'disabled':'').'>Отправить</button></td>';
-													else echo '<td><button type="submit" class="btn btn-warning withdr" id="'.$row2['id'].'btn" data-id="'.$row2['id'].'" data-status="2" '.(($row2['goods']!=1)?'disabled':'').'>Подтвердить получение</button></td>';
-													echo '</tr>';
-												}
-												
-											}
-											?>
+											<!-- Data will be loaded via AJAX -->
+											<tr><td colspan="9" class="text-center py-4"><div class="spinner-border spinner-border-sm text-warning"></div></td></tr>
 										</tbody>
 									</table>
 									</div>

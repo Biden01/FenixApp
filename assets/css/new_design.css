@@ -1,0 +1,83 @@
+/* Subtle & Safe Premium Design for Fenix */
+:root {
+    --fenix-orange: #f84c1c;
+    --fenix-orange-hover: #e04419;
+}
+
+/* Dark mode refinements */
+body[data-bs-theme="dark"] {
+    background-color: #0b0e14 !important;
+}
+
+[data-bs-theme="dark"] .card {
+    background-color: #151b26 !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+[data-bs-theme="dark"] .left-sidebar {
+    background-color: #151b26 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Topbar - keep it solid and clean */
+[data-bs-theme="dark"] header.topbar {
+    background-color: #0b0e14 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Primary Color overrides */
+.btn-primary,
+.bg-primary,
+.sidebar-nav #sidebarnav .sidebar-item .sidebar-link.active {
+    background-color: var(--fenix-orange) !important;
+    border-color: var(--fenix-orange) !important;
+    color: #fff !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--fenix-orange-hover) !important;
+    border-color: var(--fenix-orange-hover) !important;
+}
+
+/* Sidebar item refinement */
+.sidebar-link {
+    transition: all 0.2s ease;
+}
+
+.sidebar-link:hover {
+    background: rgba(248, 76, 28, 0.1) !important;
+    color: var(--fenix-orange) !important;
+}
+
+/* Fix for potential overlap issues */
+.page-wrapper {
+    background: transparent !important;
+}
+
+.logo-text {
+    color: var(--fenix-orange) !important;
+    font-weight: 700 !important;
+}
+
+.badge {
+    padding: 6px 12px;
+    font-weight: 500;
+}
+
+.bg-primary-subtle {
+    background-color: rgba(248, 76, 28, 0.1) !important;
+    color: var(--fenix-orange) !important;
+}
+
+.bg-success-subtle {
+    background-color: rgba(13, 188, 116, 0.1) !important;
+    color: #0dbc74 !important;
+}
+
+.text-bg-primary {
+    background-color: var(--fenix-orange) !important;
+}
+
+.card {
+    border-radius: 12px !important;
+}

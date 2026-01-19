@@ -18,6 +18,9 @@
   <script src="../assets/js/apps/productDetail.js"></script>
   <script src="../assets/libs/sweetalert2/dist/sweetalert2.min.js"></script>
   <script src="../assets/js/forms/sweet-alert.init.js"></script>
+
+  <!-- Table Manager with Search & Infinite Scroll -->
+  <script src="assets/js/table-manager.js"></script>
 </body>
 
 </html>

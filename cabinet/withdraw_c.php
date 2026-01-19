@@ -2,13 +2,13 @@
 
 //header("Location: index.php");
 //die();
-session_start();
+// session_start(); // Убрано - вызывается в header.php
 include("db_connect.php");
 $title = 'Выводы';
 include("header.php");
 if (isset($_GET['type'])) $type = mysql_escape_string($_GET['type']); else $type = -1;
-$st = mysql_escape_string($_POST['f_search']);
-$result = mysql_query("select * from users where login='".$_SESSION['login']."'");
+if (isset($_POST['f_search'])) $st = mysql_escape_string($_POST['f_search']); else $st = '';
+// $row уже определен в header.php
 
 	//if ($row['active'] == 1) {
 	if ($row['status'] > 0) {
@@ -159,59 +159,37 @@ jQuery( document ).ready(function( $ ) {
 				<div class="row">
 						<div class="col-md-12">
 							<div class="card">
-								<div class="card-header bg-success-subtle">
-									<strong class="card-title">Выводы</strong>
-								</div>
-								<div class="table-responsive border rounded-1" data-bs-theme="dark">
-									<form method="post" action="withdraw_с.php">
-									<div class="input-group">
-									<input type="text" class="form-control rounded-0" name="f_search" placeholder="Введите логин партнера" value="<?= $st ?>">
-									<input type="submit" name="sub_btn" class="btn btn-success rounded-0" value="Поиск">
-									<a href="withdraw_c.php?type=0" class="btn btn-warning rounded-0">В обработке</a>
-									<a href="withdraw_c.php" class="btn btn-info rounded-0">Все</a>
+								<div class="card-header bg-transparent border-bottom border-warning border-opacity-25 d-flex justify-content-between align-items-center">
+									<strong class="card-title text-white"><i class="ri-wallet-3-line me-2"></i>Выводы средств</strong>
+									<div class="btn-group" role="group">
+										<a href="withdraw_c.php?type=0" class="btn btn-sm btn-outline-warning <?= ($type == 0) ? 'active' : '' ?>">
+											<i class="ri-time-line me-1"></i>В обработке
+										</a>
+										<a href="withdraw_c.php" class="btn btn-sm btn-outline-info <?= ($type == -1) ? 'active' : '' ?>">
+											<i class="ri-file-list-line me-1"></i>Все
+										</a>
 									</div>
-									</form>
-									<table class="table table-dark table-bordered table-hover customize-table mb-0 align-middle">
-									<thead class="text-dark fs-4">
+								</div>
+								<div class="table-responsive bg-dark rounded-bottom p-3">
+									<!-- Search will be auto-inserted by table-manager.js -->
+									<table id="withdrawTable" class="table table-dark table-hover border-warning border-opacity-10 align-middle" data-table-manager='{"tableName": "withdrawals", "itemsPerPage": 40, "searchPlaceholder": "Поиск по логину, телефону, карте, ФИО..."}'>
+									<thead class="table-light text-dark fw-bold">
 										<tr>
-											<th>Логин</th>
+											<th class="rounded-start">Логин</th>
 											<th>Сумма</th>
 											<th>Сумма в тг</th>
 											<th>Тип партнера</th>
 											<th>Телефон</th>
-
-											<!-- make these two small -->
 											<th class="col-card">Номер карты</th>
 											<th class="col-fio">ФИО</th>
-
 											<th>Время</th>
 											<th>Статус</th>
-											<?php if ($_SESSION['login'] == '1') echo '<th>Действия</th>'; ?>
+											<?php if ($_SESSION['login'] == '1') echo '<th class="rounded-end">Действия</th>'; else echo '<th class="rounded-end"></th>'; ?>
 										</tr>
 									</thead>
 										<tbody>
-											<?php
-											$statuses = ['<span class="badge bg-warning">В обработке</span>','<span class="badge bg-success">Завершено</span>','<span class="badge bg-danger">Возвращен</span>'];
-											if (mysql_num_rows($result2)>0) {
-												
-												while ($row2 = mysql_fetch_array($result2)) {
-													echo '<tr>';
-													echo '<td>'.$row2['login'].'</td>';
-													echo '<td>'.$row2['amount'].'</td>';
-													echo '<td>'.($row2['amount']*450).'</td>';
-													echo '<td>'.($row2['type']==1?'Лидер':'Клиент').'</td>';
-													echo '<td>'.$row2['phone'].'</td>';
-													echo '<td>'.$row2['karta'].'</td>';
-													echo '<td>'.$row2['fio'].'</td>';
-													echo '<td>'.$row2['post_time'].'</td>';
-													echo '<td>'.($statuses[$row2['status']]).'</td>';
-													if ($_SESSION['login'] == '1') echo '<td><button type="submit" class="btn btn-success withdr" id="'.$row2['id'].'btn" data-id="'.$row2['id'].'" '.(($row2['status']>=1)?'disabled':'').'>Выдача</button></td>';
-													echo '</tr>';
-												}
-												
-											}
-											else echo '<tr><td colspan="7">Нет запросов</td></tr>';
-											?>
+											<!-- Data will be loaded via AJAX -->
+											<tr><td colspan="10" class="text-center py-4"><div class="spinner-border spinner-border-sm text-warning"></div></td></tr>
 										</tbody>
 									</table>
 								</div>

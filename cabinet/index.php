@@ -1,13 +1,9 @@
 <?php
 
 $title = 'Бэк-Офис';
-require_once 'db_connect.php';
-require_once 'constants.php';
 require_once 'binary_helpers.php';
 include("header.php");
-
-session_start();
-$row = mysql_fetch_assoc(mysql_query("SELECT * FROM users WHERE login='".$_SESSION['login']."'"));
+// $row is already fetched in header.php
 
 $avatar = is_file('assets/images/avatars/'.$row['id'].'.png')
     ? 'assets/images/avatars/'.$row['id'].'.png'
@@ -327,136 +323,137 @@ var tableDataNested = [
 </script>
 
 <style>
-$blue-dk: #002A50;
-$blue:    #22659c;
-
-@mixin shadow($level: 1) {
-	@if $level == 1 {box-shadow: 0 1px 3px rgba(black,0.12), 0 1px 2px rgba(black,0.24);}
-	@else if $level == 2 {box-shadow: 0 3px 6px rgba(black,0.16), 0 3px 6px rgba(black,0.23);}
-	@else if $level == 3 {box-shadow: 0 10px 20px rgba(black,0.19), 0 6px 6px rgba(black,0.23);}
-	@else if $level == 4 {box-shadow: 0 14px 28px rgba(black,0.25), 0 10px 10px rgba(black,0.22);}
-	@else if $level == 5 {box-shadow: 0 19px 38px rgba(black,0.30), 0 15px 12px rgba(black,0.22);}
+<style>
+/* Converted from SCSS to CSS */
+.org-chart {
+    display: flex;
+    justify-content: center;
+    overflow: auto;
 }
 
-.org-chart {
-	display:flex;
-	justify-content:center;
-	overflow: auto;
-	ul {
-		padding-top: 20px;
-		position: relative;
-		transition: all 0.5s;
-		ul::before {
-			content: '';
-			position: absolute;
-			top: 0;
-			left: 50%;
-			border-left: 1px solid #ccc;
-			width: 0;
-			//height: 20px;
-		}
-	}
-	li {
-		float: left;
-		text-align: center;
-		list-style-type: none;
-		position: relative;
-		padding: 20px 10px;
-		transition: all 0.5s;
-		&::before,&::after {
-			content: '';
-			position: absolute;
-			top: 0;
-			right: 50%;
-			border-top: 1px solid #ccc;
-			width: 50%;
-			height: 20px;
-		}
-		&::after {
-			right: auto;
-			left: 50%;
-			border-left: 1px solid #ccc;
-		}
-		&:only-child::after, &:only-child::before {
-			display:none;
-		}
-		&:only-child {
-			padding-top:0;
-		}
-		&:first-child::before, &:last-child::after {
-			border: 0 none;
-		}
-		&:last-child::before {
-			border-right: 1px solid #ccc;
-			border-radius: 0 5px 0 0;
-		}
-		&:first-child::after {
-			border-radius: 5px 0 0 0;
-		}
-		.user {
-			text-decoration: none;
-			color: #666;
-			//font-family: arial, verdana, tahoma;
-			display: inline-block;
-			padding:20px 10px;
-			transition: all 0.5s;
-			background:#fff;
-			min-width:180px;
-			border-radius:6px;
-			//display:flex;
-			//align-items:center;
-			//justify-content:center;
-			//flex-direction:column;
-			@include shadow(1);
-			&:hover,&:hover + ul li .user {
-				//background: lighten(#22659c,30%);
-				background:lighten($blue,45%);
-				color: $blue-dk;
-				//color:white;
-				//@include shadow(2);
-				transition:all 0.15s;
-				transform:translateY(-5px);
-				box-shadow:inset 0 0 0 3px lighten($blue,30%),0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
-				img {
-					box-shadow:0 0 0 5px lighten($blue,20%);
-				}
-			}
-			&:hover {
-				+ ul li::after,
-				+ ul li::before,
-				+ ul::before,
-				+ ul ul::before {
-					border-color:  #94a0b4;
-				}
-			}
-			> div, > a {
-				font-size:12px;
-			}
-			img {
-				margin:0 auto;
-				max-width:60px;
-				max-width:60px;
-				width:60px;
-				height:60px;
-				border-radius:50%;
-				box-shadow:0 0 0 5px #aaa;
-			}
-			.name {
-				font-size:16px;
-				margin:15px 0 0;
-				font-weight:300;
-			}
-			.role {
-				font-weight:600;
-				margin-bottom:10px;
-				margin-top:5px;
-			}
-			.manager {
-				font-size:12px;
-			  color:#b21e04;
-			}
-		}
-	}
+.org-chart ul {
+    padding-top: 20px;
+    position: relative;
+    transition: all 0.5s;
+    display: flex;
+    padding-left: 0; /* Bootstrap reset */
+}
+
+.org-chart ul ul::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    border-left: 1px solid #ccc;
+    width: 0;
+}
+
+.org-chart li {
+    float: left;
+    text-align: center;
+    list-style-type: none;
+    position: relative;
+    padding: 20px 10px;
+    transition: all 0.5s;
+}
+
+.org-chart li::before, .org-chart li::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 50%;
+    border-top: 1px solid #ccc;
+    width: 50%;
+    height: 20px;
+}
+
+.org-chart li::after {
+    right: auto;
+    left: 50%;
+    border-left: 1px solid #ccc;
+}
+
+.org-chart li:only-child::after, .org-chart li:only-child::before {
+    display: none;
+}
+
+.org-chart li:only-child {
+    padding-top: 0;
+}
+
+.org-chart li:first-child::before, .org-chart li:last-child::after {
+    border: 0 none;
+}
+
+.org-chart li:last-child::before {
+    border-right: 1px solid #ccc;
+    border-radius: 0 5px 0 0;
+}
+
+.org-chart li:first-child::after {
+    border-radius: 5px 0 0 0;
+}
+
+.org-chart li .user {
+    text-decoration: none;
+    color: #666;
+    display: inline-block;
+    padding: 20px 10px;
+    transition: all 0.5s;
+    background: #fff;
+    min-width: 180px;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); /* shadow(1) */
+}
+
+.org-chart li .user:hover, 
+.org-chart li .user:hover + ul li .user {
+    background: #e6f2ff; /* lighten($blue, 45%) approx */
+    color: #002A50; /* $blue-dk */
+    transition: all 0.15s;
+    transform: translateY(-5px);
+    box-shadow: inset 0 0 0 3px #8fbce6, 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23); /* border color approx lighten($blue, 30%) */
+}
+
+.org-chart li .user:hover img {
+    box-shadow: 0 0 0 5px #5fa4e6; /* lighten($blue, 20%) approx */
+}
+
+.org-chart li .user:hover + ul li::after,
+.org-chart li .user:hover + ul li::before,
+.org-chart li .user:hover + ul::before,
+.org-chart li .user:hover + ul ul::before {
+    border-color: #94a0b4;
+}
+
+.org-chart li .user > div, .org-chart li .user > a {
+    font-size: 12px;
+}
+
+.org-chart li .user img {
+    margin: 0 auto;
+    max-width: 60px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px #aaa;
+}
+
+.org-chart li .user .name {
+    font-size: 16px;
+    margin: 15px 0 0;
+    font-weight: 300;
+}
+
+.org-chart li .user .role {
+    font-weight: 600;
+    margin-bottom: 10px;
+    margin-top: 5px;
+}
+
+.org-chart li .user .manager {
+    font-size: 12px;
+    color: #b21e04;
 }
 </style>
       <div class="body-wrapper">
@@ -468,7 +465,7 @@ $blue:    #22659c;
               <!-- Column -->
               <div class="card">
                 <div class="card-body p-2">
-                  <img class="card-img-top w-100 profile-bg-height rounded overflow-hidden" src="../assets/images/backgrounds/profile-bg.jpg" height="111" alt="Card image cap" />
+                  <div class="card-img-top w-100 profile-bg-custom rounded-top overflow-hidden" style="height: 111px;"></div>
                   <div class="card-body little-profile text-center p-9">
                     <div class="pro-img">
                       <img src="<?= $avatar ?>" alt="user" class="rounded-circle shadow-sm" width="112" />

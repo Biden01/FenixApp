@@ -1,6 +1,7 @@
 <?php
 
 $title = 'Пополнения';
+$tablePageLayout = true;
 include('header.php');
 
 if ($_SESSION['login'] != '1') {
@@ -38,39 +39,25 @@ if ($_SESSION['login'] != '1') {
 					
 					<div class="row">
                         <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-                            <div class="card mt-5">
-								<div class="card-header">
-									<h5>Бонусы</h5>
+                            <div class="card mt-5 bg-transparent border-0">
+								<div class="card-header bg-transparent border-bottom border-warning border-opacity-25">
+									<h5 class="text-white mb-0"><i class="ri-funds-line me-2"></i>Пополнения баланса</h5>
 								</div>
-                                <div class="card-body">
+                                <div class="card-body bg-dark rounded-bottom p-0 mt-3 rounded">
 									<div class="table-responsive">
-									<table class="table table-bordered table-hover border-success">
-										<thead class="bg-success text-white">
+									<!-- Search will be auto-inserted by table-manager.js -->
+									<table id="balancesTable" class="table table-dark table-hover border-warning border-opacity-10 align-middle mb-0 rounded" data-table-manager='{"tableName": "balances", "itemsPerPage": 40, "searchPlaceholder": "Поиск по ID, сумме..."}'>
+										<thead class="table-light text-dark fw-bold">
                                             <tr>
-												<th scope="col" class="text-center">#</th>
+												<th scope="col" class="text-center rounded-start">#</th>
                                                 <th scope="col" class="text-center">ID</th>
                                                 <th scope="col" class="text-center">Сумма</th>
-												<th scope="col" class="text-center">Дата</th>
+												<th scope="col" class="text-center rounded-end">Дата</th>
                                             </tr>
                                         </thead>
                                         <tbody>
-											
-											<?php
-											$i = 1;
-											$res = mysql_query("select * from balance order by id desc");
-											if (mysql_num_rows($res) > 0) {
-											while ($rows = mysql_fetch_array($res)) {
-											?>
-                                            <tr>
-												<td class="align-middle text-center"><?= $i++ ?></td>
-                                                <td class="align-middle text-center">#<?= $rows['receiver'] ?></td>
-                                                <td class="align-middle text-center"><?= $rows['amount'] ?></td>
-												<td class="align-middle text-center"><?= $rows['sent_time'] ?></td>
-                                            </tr>
-											<?php
-											}
-											}
-											?>
+											<!-- Data will be loaded via AJAX -->
+											<tr><td colspan="4" class="text-center py-4"><div class="spinner-border spinner-border-sm text-warning"></div></td></tr>
                                         </tbody>
                                     </table>
 									</div>

@@ -1,0 +1,891 @@
+/* ============================================
+   FENIX CABINET - PREMIUM STYLES
+   Global styling for dashboard and inner pages
+   ============================================ */
+
+/* ============================================
+   COMMON STYLES (Both Themes)
+   ============================================ */
+:root {
+    /* Gold Palette - Ported from Front */
+    --gold-light: #FFD700;
+    --gold-primary: #DAA520;
+    --gold-dark: #B8860B;
+
+    /* Theme Colors */
+    --bg-body-dark: #0a0a0a;
+    --bg-surface-dark: #0f0f18;
+    --text-primary-dark: #ffffff;
+    --text-secondary-dark: rgba(255, 255, 255, 0.7);
+}
+
+body {
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+}
+
+/* Premium Preloader - Common Animation */
+.preloader img {
+    animation: pulse 1.5s infinite !important;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+}
+
+/* Sidebar Item Animation */
+.sidebar-item .sidebar-link {
+    transition: all 0.3s ease !important;
+    position: relative !important;
+}
+
+.sidebar-item .sidebar-link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, #B8860B, #FFD700);
+    border-radius: 0 3px 3px 0;
+    transform: scaleY(0);
+    transition: transform 0.3s;
+}
+
+.sidebar-item .sidebar-link:hover::before {
+    transform: scaleY(1);
+}
+
+.aside-icon {
+    transition: color 0.3s !important;
+}
+
+/* Card Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeInUp 0.5s ease-out;
+    border-radius: 16px !important;
+    overflow: hidden;
+}
+
+.card:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+.card:nth-child(4) {
+    animation-delay: 0.2s;
+}
+
+.card:nth-child(5) {
+    animation-delay: 0.25s;
+}
+
+/* ============================================
+   DARK THEME [data-bs-theme="dark"]
+   ============================================ */
+
+[data-bs-theme="dark"] body {
+    background: linear-gradient(180deg, #0a0a0a 0%, #0f0f18 50%, #121220 100%);
+    color: #eaeff4;
+}
+
+[data-bs-theme="dark"] .preloader {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%) !important;
+}
+
+[data-bs-theme="dark"] .preloader img {
+    filter: drop-shadow(0 0 20px rgba(218, 165, 32, 0.4));
+}
+
+/* Sidebar Dark */
+[data-bs-theme="dark"] .left-sidebar {
+    background: linear-gradient(180deg, #0a0a0a 0%, #121212 100%) !important;
+    border-right: 1px solid rgba(218, 165, 32, 0.15) !important;
+}
+
+[data-bs-theme="dark"] .user-profile {
+    background: linear-gradient(135deg, rgba(218, 165, 32, 0.15) 0%, rgba(0, 0, 0, 0.5) 100%) !important;
+    border-bottom: 1px solid rgba(218, 165, 32, 0.2) !important;
+}
+
+[data-bs-theme="dark"] .user-profile .profile-img img {
+    border: 3px solid #DAA520 !important;
+    box-shadow: 0 0 20px rgba(218, 165, 32, 0.3) !important;
+}
+
+[data-bs-theme="dark"] .user-profile .u-dropdown {
+    color: #fff !important;
+}
+
+[data-bs-theme="dark"] .nav-small-cap {
+    color: #DAA520 !important;
+}
+
+[data-bs-theme="dark"] .sidebar-item .sidebar-link {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+[data-bs-theme="dark"] .sidebar-item .sidebar-link:hover {
+    background: rgba(218, 165, 32, 0.12) !important;
+    color: #fff !important;
+}
+
+[data-bs-theme="dark"] .sidebar-item .sidebar-link:hover .aside-icon {
+    color: #DAA520 !important;
+}
+
+[data-bs-theme="dark"] .sidebar-item .sidebar-link.active,
+[data-bs-theme="dark"] .sidebar-item.selected>.sidebar-link {
+    background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 15px rgba(218, 165, 32, 0.4) !important;
+}
+
+[data-bs-theme="dark"] .aside-icon {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+[data-bs-theme="dark"] .sidebar-item .sidebar-link.active .aside-icon,
+[data-bs-theme="dark"] .sidebar-item.selected>.sidebar-link .aside-icon {
+    color: #ffffff !important;
+}
+
+/* Header Dark */
+[data-bs-theme="dark"] .topbar {
+    background: linear-gradient(135deg, #0f0f18 0%, #1a1a2e 100%) !important;
+    border-bottom: 1px solid rgba(218, 165, 32, 0.15) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-bs-theme="dark"] .topbar .nav-link {
+    color: #ffffff !important;
+}
+
+[data-bs-theme="dark"] .topbar .nav-link:hover {
+    color: #DAA520 !important;
+}
+
+[data-bs-theme="dark"] .logo-text {
+    background: linear-gradient(135deg, #FFD700 0%, #DAA520 50%, #B8860B 100%);
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+[data-bs-theme="dark"] .logo-img img,
+[data-bs-theme="dark"] .logo-icon img {
+    filter: invert(1) brightness(200%) drop-shadow(0 0 5px rgba(255, 215, 0, 0.2)) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: inline-block !important;
+}
+
+/* --- Profile Backgrounds & Custom Elements --- */
+.profile-bg-custom {
+    background: linear-gradient(135deg, #1e2532 0%, #2a3447 100%);
+}
+
+[data-bs-theme="light"] .profile-bg-custom {
+    background: linear-gradient(135deg, #FFD700 0%, #DAA520 100%) !important;
+}
+
+/* Ensure user-profile in sidebar handles its own bg now */
+/* Ensure user-profile in sidebar handles its own bg now */
+.user-profile {
+    background: transparent !important;
+    /* Remove old image */
+    padding: 20px 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Aggressive Reset for Profile to remove "ghost" circles */
+.user-profile,
+.user-profile::before,
+.user-profile::after,
+.profile-img::before,
+.profile-img::after {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    content: none !important;
+    /* Kill pseudo-elements */
+}
+
+.user-profile .profile-img {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 10px;
+    /* Reduced margin */
+    position: relative;
+    border-radius: 50%;
+    /* Clean, single border instead of complex shadow to avoid doubling */
+    border: 3px solid rgba(218, 165, 32, 0.3);
+    padding: 3px;
+    /* Space between border and image */
+    background: transparent;
+}
+
+.user-profile .profile-img img {
+    border-radius: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.user-profile .profile-text {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100%;
+}
+
+/* Fix Dropdown Arrow Position */
+.user-profile .profile-text a {
+    background: transparent !important;
+    color: var(--text-primary) !important;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 5px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    /* Space between name and arrow */
+}
+
+/* Remove default after element if it conflicts, or style it */
+.user-profile .profile-text a::after {
+    display: none !important;
+}
+
+/* Add custom arrow if needed, or rely on flex gap if arrow is an icon. 
+   Assuming the template adds an arrow via ::after on .dropdown-toggle */
+.user-profile .profile-text .dropdown-toggle::after {
+    margin-left: 0;
+    /* Let flex gap handle it */
+    position: static;
+    /* Stop absolute positioning issues */
+}
+
+[data-bs-theme="dark"] .user-profile .profile-text a {
+    color: #ffffff !important;
+}
+
+/* Page Content Dark */
+[data-bs-theme="dark"] .page-wrapper {
+    background: linear-gradient(180deg, #0a0a0a 0%, #0f0f18 100%) !important;
+}
+
+/* Cards Dark */
+[data-bs-theme="dark"] .card {
+    background: linear-gradient(145deg, rgba(25, 25, 40, 0.95) 0%, rgba(18, 18, 30, 0.95) 100%) !important;
+    border: 1px solid rgba(218, 165, 32, 0.15) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2) !important;
+}
+
+[data-bs-theme="dark"] .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #B8860B 0%, #DAA520 50%, #FFD700 100%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+[data-bs-theme="dark"] .card:hover {
+    border-color: rgba(218, 165, 32, 0.3) !important;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), 0 0 20px rgba(218, 165, 32, 0.1) !important;
+}
+
+[data-bs-theme="dark"] .card:hover::before {
+    opacity: 1;
+}
+
+[data-bs-theme="dark"] .card-title,
+[data-bs-theme="dark"] h1,
+[data-bs-theme="dark"] h2,
+[data-bs-theme="dark"] h3,
+[data-bs-theme="dark"] h4,
+[data-bs-theme="dark"] h5,
+[data-bs-theme="dark"] h6 {
+    color: #fff !important;
+}
+
+[data-bs-theme="dark"] .card-text {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Forms Dark */
+[data-bs-theme="dark"] .form-control {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 2px solid rgba(218, 165, 32, 0.2) !important;
+    color: #fff !important;
+}
+
+[data-bs-theme="dark"] .form-control:focus {
+    border-color: #DAA520 !important;
+    box-shadow: 0 0 0 4px rgba(218, 165, 32, 0.15) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-bs-theme="dark"] .form-label {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+[data-bs-theme="dark"] .input-group-text {
+    background: rgba(218, 165, 32, 0.15) !important;
+    border-color: rgba(218, 165, 32, 0.2) !important;
+    color: #DAA520 !important;
+}
+
+/* Tables Dark */
+[data-bs-theme="dark"] .table {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+[data-bs-theme="dark"] .table thead th {
+    background: rgba(218, 165, 32, 0.15);
+    color: #DAA520;
+    font-weight: 600;
+}
+
+[data-bs-theme="dark"] .table tbody tr {
+    border-bottom: 1px solid rgba(218, 165, 32, 0.1);
+}
+
+[data-bs-theme="dark"] .table tbody tr:hover {
+    background: rgba(218, 165, 32, 0.08);
+}
+
+/* Tabs Dark */
+[data-bs-theme="dark"] .nav-tabs {
+    border-bottom: 1px solid rgba(218, 165, 32, 0.2) !important;
+}
+
+[data-bs-theme="dark"] .nav-tabs .nav-link {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+[data-bs-theme="dark"] .nav-tabs .nav-link:hover {
+    color: #DAA520 !important;
+}
+
+[data-bs-theme="dark"] .nav-tabs .nav-link.active {
+    background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%) !important;
+    color: #fff !important;
+}
+
+/* Org Chart Dark */
+[data-bs-theme="dark"] .org-chart .user {
+    background: linear-gradient(145deg, rgba(30, 30, 50, 0.95) 0%, rgba(20, 20, 35, 0.95) 100%) !important;
+    border: 2px solid rgba(218, 165, 32, 0.3) !important;
+}
+
+[data-bs-theme="dark"] .org-chart .user .name {
+    color: #fff !important;
+}
+
+/* Dropdown Dark */
+[data-bs-theme="dark"] .dropdown-menu {
+    background: rgba(20, 20, 35, 0.98) !important;
+    border: 1px solid rgba(218, 165, 32, 0.2) !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5) !important;
+}
+
+[data-bs-theme="dark"] .dropdown-item {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+[data-bs-theme="dark"] .dropdown-item:hover {
+    background: rgba(218, 165, 32, 0.15) !important;
+    color: #fff !important;
+}
+
+/* Scrollbar Dark */
+[data-bs-theme="dark"] ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+[data-bs-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: rgba(218, 165, 32, 0.3);
+}
+
+/* ============================================
+   LIGHT THEME [data-bs-theme="light"]
+   - Modern Premium Redesign
+   - High Contrast & Clean Aesthetics
+   ============================================ */
+
+/* Root Variables for Light Theme */
+[data-bs-theme="light"] {
+    --bg-body-light: #F8F9FA;
+    /* Clean Ultra-Light Gray */
+    --bg-surface-light: #FFFFFF;
+    /* Pure White */
+    --text-primary-light: #111827;
+    /* Deep Charcoal (Not Pitch Black) */
+    --text-secondary-light: #4B5563;
+    /* Cool Gray */
+    --text-muted-light: #6B7280;
+    /* Medium Gray */
+    --border-light: #E5E7EB;
+    /* Subtle Border */
+    --gold-accent: #D4AF37;
+    /* Premium Gold */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-gold: 0 4px 14px 0 rgba(212, 175, 55, 0.39);
+}
+
+[data-bs-theme="light"] body {
+    background: var(--bg-body-light) !important;
+    color: var(--text-primary-light) !important;
+    font-weight: 500 !important;
+    /* Slightly bolder for readability */
+}
+
+[data-bs-theme="light"] .preloader {
+    background: var(--bg-surface-light) !important;
+}
+
+/* --- Sidebar (Premium Light) --- */
+[data-bs-theme="light"] .left-sidebar {
+    background: var(--bg-surface-light) !important;
+    border-right: 1px solid var(--border-light) !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+[data-bs-theme="light"] .user-profile {
+    background: linear-gradient(135deg, #FFFDF5 0%, #FFFFFF 100%) !important;
+    /* Subtle Gold Tint */
+    border-bottom: 1px solid var(--border-light) !important;
+}
+
+[data-bs-theme="light"] .user-profile .profile-img img {
+    border: 3px solid #fff !important;
+    box-shadow: var(--shadow-gold) !important;
+}
+
+[data-bs-theme="light"] .user-profile .u-dropdown {
+    color: var(--text-primary-light) !important;
+    font-weight: 700 !important;
+}
+
+[data-bs-theme="light"] .nav-small-cap {
+    color: var(--text-muted-light) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.9;
+}
+
+[data-bs-theme="light"] .sidebar-item .sidebar-link {
+    color: var(--text-secondary-light) !important;
+    border-radius: 8px;
+    margin: 0 10px;
+    font-weight: 500 !important;
+}
+
+[data-bs-theme="light"] .sidebar-item .sidebar-link:hover {
+    background: #FFF9E6 !important;
+    /* Very Light Gold Bg */
+    color: var(--gold-accent) !important;
+    transform: translateX(5px);
+}
+
+[data-bs-theme="light"] .sidebar-item .sidebar-link:hover .aside-icon {
+    color: var(--gold-accent) !important;
+}
+
+[data-bs-theme="light"] .sidebar-item .sidebar-link.active,
+[data-bs-theme="light"] .sidebar-item.selected>.sidebar-link {
+    background: linear-gradient(135deg, #DAA520 0%, #B8860B 100%) !important;
+    color: #fff !important;
+    box-shadow: var(--shadow-gold) !important;
+}
+
+[data-bs-theme="light"] .aside-icon {
+    color: #9CA3AF !important;
+    /* Icon specific gray */
+}
+
+/* --- Top Header --- */
+[data-bs-theme="light"] .topbar {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(10px) !important;
+    border-bottom: 1px solid var(--border-light) !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+[data-bs-theme="light"] .topbar .nav-link {
+    color: var(--text-secondary-light) !important;
+}
+
+[data-bs-theme="light"] .topbar .nav-link:hover {
+    color: var(--gold-accent) !important;
+}
+
+/* Logo Fixes (Preserved and Enhanced) */
+[data-bs-theme="light"] .logo-text {
+    background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%);
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    font-weight: 800 !important;
+}
+
+[data-bs-theme="light"] .logo-img img,
+[data-bs-theme="light"] .logo-icon img,
+[data-bs-theme="light"] .dark-logo {
+    filter: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: inline-block !important;
+    /* CRITICAL FIX */
+}
+
+/* Dropdowns */
+[data-bs-theme="light"] .dropdown-menu {
+    background: var(--bg-surface-light) !important;
+    border: 1px solid var(--border-light) !important;
+    box-shadow: var(--shadow-lg) !important;
+    border-radius: 12px !important;
+}
+
+[data-bs-theme="light"] .dropdown-item {
+    color: var(--text-secondary-light) !important;
+    font-weight: 500 !important;
+}
+
+[data-bs-theme="light"] .dropdown-item:hover {
+    background: #F3F4F6 !important;
+    color: var(--text-primary-light) !important;
+}
+
+/* --- Page Content --- */
+[data-bs-theme="light"] .page-wrapper {
+    background: var(--bg-body-light) !important;
+}
+
+/* --- Modern Premium Cards --- */
+[data-bs-theme="light"] .card {
+    background: var(--bg-surface-light) !important;
+    border: 1px solid var(--border-light) !important;
+    box-shadow: var(--shadow-md) !important;
+    border-radius: 16px !important;
+    transition: all 0.3s ease !important;
+}
+
+[data-bs-theme="light"] .card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg) !important;
+    border-color: rgba(218, 165, 32, 0.3) !important;
+}
+
+[data-bs-theme="light"] .card-title,
+[data-bs-theme="light"] h1,
+[data-bs-theme="light"] h2,
+[data-bs-theme="light"] h3,
+[data-bs-theme="light"] h4,
+[data-bs-theme="light"] h5,
+[data-bs-theme="light"] h6 {
+    color: var(--text-primary-light) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.025em;
+}
+
+[data-bs-theme="light"] .card-subtitle,
+[data-bs-theme="light"] .card-text {
+    color: var(--text-secondary-light) !important;
+    font-weight: 400 !important;
+}
+
+/* --- Forms (High Visibility) --- */
+[data-bs-theme="light"] .form-control,
+[data-bs-theme="light"] .form-select {
+    background: #ffffff !important;
+    border: 1px solid #D1D5DB !important;
+    /* Neutral gray border */
+    color: var(--text-primary-light) !important;
+    font-weight: 500 !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+
+[data-bs-theme="light"] .form-control::placeholder {
+    color: #9CA3AF !important;
+    /* Lighter gray, but readable */
+}
+
+[data-bs-theme="light"] .form-control:focus,
+[data-bs-theme="light"] .form-select:focus {
+    background: #ffffff !important;
+    border-color: var(--gold-accent) !important;
+    box-shadow: 0 0 0 4px rgba(218, 165, 32, 0.1) !important;
+}
+
+[data-bs-theme="light"] .form-label {
+    color: var(--text-primary-light) !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+}
+
+[data-bs-theme="light"] .input-group-text {
+    background: #F9FAFB !important;
+    border-color: #D1D5DB !important;
+    color: var(--text-secondary-light) !important;
+}
+
+/* --- Tables (Clean & Readble) --- */
+[data-bs-theme="light"] .table {
+    --bs-table-color: var(--text-secondary-light);
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--border-light);
+}
+
+[data-bs-theme="light"] .table thead th {
+    background: #F9FAFB;
+    color: var(--text-primary-light);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid var(--border-light);
+}
+
+[data-bs-theme="light"] .table tbody tr {
+    border-bottom: 1px solid var(--border-light);
+    transition: background 0.2s;
+}
+
+[data-bs-theme="light"] .table tbody tr:hover {
+    background: #F3F4F6;
+}
+
+[data-bs-theme="light"] .table td {
+    vertical-align: middle;
+    color: var(--text-secondary-light);
+}
+
+/* --- Org Chart & Custom Elements --- */
+[data-bs-theme="light"] .org-chart .user {
+    background: #ffffff !important;
+    border: 2px solid #E5E7EB !important;
+    box-shadow: var(--shadow-sm);
+}
+
+[data-bs-theme="light"] .org-chart .user:hover {
+    border-color: var(--gold-accent) !important;
+    box-shadow: var(--shadow-gold) !important;
+}
+
+[data-bs-theme="light"] .org-chart .user .name {
+    color: var(--text-primary-light) !important;
+    font-weight: 600 !important;
+}
+
+[data-bs-theme="light"] .org-chart li::before,
+[data-bs-theme="light"] .org-chart li::after,
+[data-bs-theme="light"] .org-chart ul ul::before {
+    border-color: #D1D5DB !important;
+}
+
+/* --- Utilities --- */
+[data-bs-theme="light"] .text-muted {
+    color: #6B7280 !important;
+    /* Ensure readability */
+}
+
+[data-bs-theme="light"] .text-white {
+    color: #fff !important;
+    /* Keep white usually, unless forced container */
+}
+
+/* Exceptions for badges/buttons where text MUST be white */
+[data-bs-theme="light"] .btn-primary,
+[data-bs-theme="light"] .badge-primary {
+    color: #ffffff !important;
+}
+
+/* Theme Toggle Icons */
+[data-bs-theme="light"] .moon.dark-layout {
+    display: grid !important;
+    place-items: center !important;
+    background: transparent !important;
+    color: var(--text-secondary-light) !important;
+}
+
+[data-bs-theme="light"] .moon.dark-layout:hover {
+    color: var(--gold-accent) !important;
+    transform: rotate(-15deg) scale(1.1);
+}
+
+[data-bs-theme="light"] .sun.light-layout {
+    display: none !important;
+}
+
+/* ============================================
+   TABLE PAGE LAYOUT - ТОЛЬКО ДЛЯ СТРАНИЦ С ТАБЛИЦАМИ
+   Используется только на страницах с классом .table-page
+   ============================================ */
+
+/* Класс для страниц с таблицами - применяется к body */
+body.table-page {
+    height: 100vh;
+    overflow: hidden;
+}
+
+body.table-page #layout-wrapper {
+    height: 100%;
+    display: flex;
+}
+
+body.table-page .main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+body.table-page .page-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+body.table-page .container-fluid {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Заголовок страницы - компактный */
+body.table-page .container-fluid > .row:first-child {
+    flex: 0 0 auto;
+    padding: 10px 15px;
+}
+
+/* Строка с таблицей - на весь экран */
+body.table-page .container-fluid > .row:last-child {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0 15px 15px;
+    overflow: hidden;
+}
+
+body.table-page .container-fluid > .row:last-child > [class*="col-"] {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Карточка с таблицей */
+body.table-page .card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+body.table-page .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Таблица на весь доступный экран */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: auto;
+}
+
+/* Базовые стили для таблиц */
+.table {
+    width: 100%;
+    table-layout: auto;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+/* Стили ячеек - с переносом текста */
+.table th,
+.table td {
+    padding: 12px 8px;
+    vertical-align: middle;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Колонки с классами для ограничения ширины */
+.table .col-card {
+    max-width: 150px;
+    min-width: 120px;
+}
+
+.table .col-fio {
+    max-width: 180px;
+    min-width: 140px;
+}
+
+/* Фиксированный заголовок таблицы при прокрутке */
+.table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: inherit;
+}
+
+/* Дополнительно для темной темы */
+[data-bs-theme="dark"] .table thead th {
+    background: rgba(218, 165, 32, 0.15);
+}
+
+/* Дополнительно для светлой темы */
+[data-bs-theme="light"] .table thead th {
+    background: #F9FAFB;
+}

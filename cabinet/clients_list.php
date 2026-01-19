@@ -1,16 +1,18 @@
 <?php
-session_start();
+// session_start(); // Убрано - вызывается в header.php
 include("db_connect.php");
+session_start(); // Временно добавляем для проверки
 
-if ($_SESSION['login'] != '1') {
+if (!isset($_SESSION['login']) || $_SESSION['login'] != '1') {
 	header("Location: index.php");
 	die();
 }
 
 $title = 'Клиенты';
+$tablePageLayout = true; // Включаем полноэкранный режим для таблицы
 include("header.php");
 
-$st = mysql_escape_string($_POST['f_search']);
+if (isset($_POST['f_search'])) $st = mysql_escape_string($_POST['f_search']); else $st = '';
 
 ?>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
@@ -27,13 +29,14 @@ function isNumberKey(evt){
 
 $.noConflict();
 jQuery( document ).ready(function( $ ) {
-	$(".withdr").on('click',function(e) {
+	// Use event delegation for dynamically loaded content
+	$(document).on('click', '.withdr', function(e) {
 		e.preventDefault();
 		var id = $(this).data('id');
 		$.ajax({
 			type: "POST",
 			url: "change_type.php",
-			data: { 
+			data: {
 				user_id: id
 			},
 			success: function(result) {
@@ -43,7 +46,7 @@ jQuery( document ).ready(function( $ ) {
 				alert( id+'error');
 			}
 		});
-	});	 
+	});
 });
 <?php } ?>
 </script>
@@ -52,87 +55,50 @@ jQuery( document ).ready(function( $ ) {
         <!-- Start right Content here -->
         <!-- ============================================================== -->
         <div class="main-content">
-
             <div class="page-content">
                 <div class="container-fluid">
-
-                    <!-- start page title -->
+					<!-- Page Title Row -->
 					<div class="row">
 						<div class="col-12">
 							<div class="page-title-box d-sm-flex align-items-center justify-content-between">
-								<h4 class="mb-sm-0">Список клиентов</h4>
-
-								<div class="page-title-right">
-									<ol class="breadcrumb m-0">
-										<li class="breadcrumb-item"><a href="index.php">Главная</a></li>
-										<li class="breadcrumb-item active">Список клиентов</li>
-									</ol>
-								</div>
-
+								<h4 class="mb-sm-0"><i class="ri-team-line me-2"></i>Список клиентов</h4>
 							</div>
 						</div>
 					</div>
-					<!-- end page title -->
-				
-		<?php
-			if ($st == "") {
-				$result2 = mysql_query("select * from users where type = 0 and id > 1 and status>0 order by id desc");
-			}
-			else {
-				$q = " where login = '".$st."'";
-				$result2 = mysql_query("select * from users".$q." order by id desc");
-			}
-		?>
-				<div class="row">
-						<div class="col-md-12">
+					<!-- Table Row -->
+					<div class="row">
+						<div class="col-12">
 							<div class="card">
-								<div class="card-header bg-success-subtle">
-									<strong class="card-title">Список клиентов</strong>
-								</div>
-								<div class="table-responsive border rounded-1" data-bs-theme="dark">
-									<form method="post" action="clients_list.php">
-									<div class="input-group">
-									<input type="text" class="form-control rounded-0" name="f_search" placeholder="Введите логин клиента" value="<?= $st ?>">
-									<input type="submit" name="sub_btn" class="btn btn-success rounded-0" value="Поиск">
+								<div class="card-body">
+									<div class="table-responsive">
+										<table id="clientsListTable" class="table table-hover align-middle" data-table-manager='{"tableName": "clients_list", "itemsPerPage": 100, "searchPlaceholder": "Поиск по логину, ФИО, телефону..."}'>
+											<thead class="table-light">
+												<tr>
+													<th><i class="ri-user-line me-1"></i>Логин</th>
+													<th class="col-fio"><i class="ri-account-box-line me-1"></i>ФИО</th>
+													<th><i class="ri-phone-line me-1"></i>Телефон</th>
+													<th><i class="ri-shield-star-line me-1"></i>Тип партнера</th>
+													<th><i class="ri-time-line me-1"></i>Время покупки</th>
+													<th><i class="ri-gift-line me-1"></i>Пакет</th>
+													<th><i class="ri-settings-3-line me-1"></i>Действия</th>
+												</tr>
+											</thead>
+											<tbody>
+												<!-- Data will be loaded via AJAX -->
+												<tr><td colspan="7" class="text-center py-5">
+													<div class="spinner-border text-warning" role="status">
+														<span class="visually-hidden">Загрузка...</span>
+													</div>
+													<p class="mt-3 text-muted">Загрузка данных...</p>
+												</td></tr>
+											</tbody>
+										</table>
 									</div>
-									</form>
-									<table class="table table-dark table-bordered text-nowrap table-hover customize-table mb-0 align-middle">
-                  						<thead class="text-dark fs-4">
-											<tr>
-												<th>Логин</th>
-												<th>ФИО</th>
-												<th>Телефон</th>
-												<th>Тип партнера</th>
-												<th>Время покупки</th>
-												<th>Пакет</th>
-												<th>Действия</th>
-											</tr>
-										</thead>
-										<tbody>
-											<?php
-											if (mysql_num_rows($result2)>0) {
-												
-												while ($row2 = mysql_fetch_array($result2)) {
-													echo '<tr>';
-													echo '<td>'.$row2['login'].'</td>';
-													echo '<td>'.$row2['fio'].'</td>';
-													echo '<td>'.$row2['phone'].'</td>';
-													echo '<td><span id="'.$row2['id'].'type">'.($row2['type']==1?'Лидер':'Клиент').'</span></td>';
-													echo '<td>'.$row2['paid_time'].'</td>';
-													echo '<td>'.$statuses[$row2['status']].'</td>';
-													echo '<td><button type="submit" class="btn btn-success withdr" id="'.$row2['id'].'btn" data-id="'.$row2['id'].'">Изменить</button></td>';
-													echo '</tr>';
-												}
-												
-											}
-											else echo '<tr><td colspan="7">Нет клиентов</td></tr>';
-											?>
-										</tbody>
-									</table>
 								</div>
 							</div>
 						</div>
-                    </div>
+					</div>
+                </div>
 
 
 <?php

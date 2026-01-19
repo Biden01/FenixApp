@@ -1,14 +1,20 @@
 <?php
-session_start();
+session_start(); // Оставляем, т.к. header.php не подключается
 include("db_connect.php");
 include "smsc_api.php";
 $liders = array('Olzha888', 'Millionersha777', 'Bankir888', 'Admin1', 'sholpan81', 'Umigold', 'Jaksa', 'magnat789', 'Mariam0909');
+
+if (!isset($_SESSION['login'])) {
+	header("Location: login.php");
+	die();
+}
+
 $result = mysql_query("select * from users where login='".$_SESSION['login']."'");
 
 if (mysql_num_rows($result) != 0) {
 	$row = mysql_fetch_array($result);
 	if ($row['login'] != '1') {
-		header("Location: ../index.php");
+		header("Location: index.php");
 		die();
 	}
 	if (isset($_POST['sub_btn'])) {
@@ -99,51 +105,29 @@ include("header.php");
                     <div class="col-md-12">
                         
 						 <div class="card mt-5">
-                            <div class="card-header bg-success-subtle">
-                                <strong class="card-title">Поиск пользователя</strong>
+                            <div class="card-header bg-transparent border-bottom border-warning border-opacity-25">
+                                <strong class="card-title text-white"><i class="ri-user-search-line me-2"></i>Поиск пользователя</strong>
                             </div>
-                            <div class="card-body">
-								<form method="post" action="clients.php">
-								<div class="input-group">
-									<input type="text" class="form-control" name="f_search" placeholder="Введите ID партнера" value="<?= $st ?>">
-									<input type="text" class="form-control" name="f_search2" placeholder="Введите ФИО партнера" value="<?= $st2 ?>">
-									<input type="submit" name="sub_btn" class="btn btn-success rounded-0" value="Поиск">
-								</div>
-								</form>
+                            <div class="card-body bg-dark rounded-bottom">
 								<?= ($message2!="")?$message2:""; ?>
-								<table id="bootstrap-data-table-export" class="table table-striped table-bordered">
-                                    <thead class="bg-success">
+								<div class="table-responsive">
+								<!-- Search will be auto-inserted by table-manager.js -->
+								<table id="clientsTable" class="table table-dark table-hover border-warning border-opacity-10 align-middle" data-table-manager='{"tableName": "clients", "itemsPerPage": 40, "searchPlaceholder": "Поиск по логину, ФИО, телефону..."}'>
+                                    <thead class="table-light text-dark fw-bold">
                                         <tr>
-                                            <th>ID</th>		
+                                            <th class="rounded-start">Логин</th>
                                             <th>Пароль</th>
 											<th>ФИО</th>
                                             <th>Телефон</th>
-											<th>Действие</th>
+											<th class="rounded-end">Действие</th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                
-										<?php
-																			if (strlen($st) > 0) $result2 = mysql_query("select * from users where id<>1 and login = '".$st."' order by id asc");
-										else if (strlen($st2) > 0) $result2 = mysql_query("select * from users where id<>1 and fio like '%".$st2."%' order by id asc");
-
-																			if (mysql_num_rows($result2)>0) {
-
-																				while ($row2 = mysql_fetch_array($result2)) {
-																					echo '<tr>';
-																					echo '<td>'.$row2['id'].'</td>';
-																					echo '<td>'.$row2['pass'].'</td>';
-																					echo '<td>'.$row2['fio'].'</td>';
-																					echo '<td>'.$row2['phone'].'</td>';
-																					echo '<td><a href="user_detail.php?uid='.$row2['login'].'" class="btn btn-warning">Изменить</a></td>';
-																					echo '</tr>';
-																				}
-
-																			}
-																			else echo '<tr><td colspan="5">Нет пользователя</td></tr>';
-										?>
+										<!-- Data will be loaded via AJAX -->
+										<tr><td colspan="5" class="text-center py-4"><div class="spinner-border spinner-border-sm text-warning"></div></td></tr>
                                     </tbody>
                                 </table>
+								</div>
                             </div>
                         </div>
                     </div>

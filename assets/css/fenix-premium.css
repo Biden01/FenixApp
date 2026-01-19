@@ -1,0 +1,907 @@
+/* ============================================
+   FENIX PREMIUM LUXURY DESIGN SYSTEM
+   Inspired by Oriflame - Elevated to Premium
+   ============================================ */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+/* ============================================
+   CSS VARIABLES - LUXURY COLOR PALETTE
+   ============================================ */
+:root {
+    /* Gold Palette */
+    --gold-light: #FFD700;
+    --gold-primary: #DAA520;
+    --gold-dark: #B8860B;
+    --gold-gradient: linear-gradient(135deg, #B8860B 0%, #DAA520 50%, #FFD700 100%);
+    --gold-gradient-hover: linear-gradient(135deg, #FFD700 0%, #DAA520 50%, #B8860B 100%);
+
+    /* Dark Palette */
+    --dark-900: #0a0a0a;
+    --dark-800: #121212;
+    --dark-700: #1a1a1a;
+    --dark-600: #242424;
+    --dark-500: #2d2d2d;
+
+    /* Light Palette */
+    --white: #ffffff;
+    --off-white: #f8f8f8;
+    --light-100: #fafafa;
+    --light-200: #f0f0f0;
+    --light-300: #e0e0e0;
+
+    /* Glass Effect */
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-bg-light: rgba(255, 255, 255, 0.95);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --glass-border-gold: rgba(218, 165, 32, 0.3);
+
+    /* Shadows */
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.15);
+    --shadow-gold: 0 0 40px rgba(218, 165, 32, 0.3);
+    --shadow-gold-hover: 0 0 60px rgba(218, 165, 32, 0.5);
+
+    /* Typography */
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    /* Transitions */
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ============================================
+   KEYFRAME ANIMATIONS
+   ============================================ */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: scale(1.02);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(218, 165, 32, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(218, 165, 32, 0.6);
+    }
+}
+
+@keyframes menuItemSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ============================================
+   AUTH PAGES - LOGIN & REGISTER
+   ============================================ */
+
+/* Auth Page Background */
+.fenix-auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+}
+
+/* Animated Background Particles */
+.fenix-auth-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        radial-gradient(circle at 20% 80%, rgba(218, 165, 32, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(218, 165, 32, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(255, 215, 0, 0.05) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+/* Floating Orbs */
+.fenix-auth-page::after {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(218, 165, 32, 0.1) 0%, transparent 70%);
+    top: -250px;
+    right: -250px;
+    animation: float 8s ease-in-out infinite;
+}
+
+/* Auth Card - Glassmorphism */
+.fenix-auth-card {
+    background: var(--glass-bg-light);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    border: 1px solid rgba(218, 165, 32, 0.2);
+    padding: 48px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: var(--shadow-lg), var(--shadow-gold);
+    animation: fadeInUp 0.8s ease-out;
+    position: relative;
+    z-index: 10;
+}
+
+.fenix-auth-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gold-gradient);
+    border-radius: 24px 24px 0 0;
+}
+
+/* Logo Container */
+.fenix-logo-container {
+    text-align: center;
+    margin-bottom: 32px;
+    animation: fadeIn 0.6s ease-out 0.2s both;
+}
+
+.fenix-logo {
+    width: 160px;
+    height: auto;
+    filter: drop-shadow(0 4px 20px rgba(218, 165, 32, 0.3));
+    transition: var(--transition-normal);
+}
+
+.fenix-logo:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 4px 30px rgba(218, 165, 32, 0.5));
+}
+
+/* Auth Title */
+.fenix-auth-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--dark-800);
+    text-align: center;
+    margin-bottom: 8px;
+    animation: fadeIn 0.6s ease-out 0.3s both;
+}
+
+.fenix-auth-subtitle {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+    margin-bottom: 32px;
+    animation: fadeIn 0.6s ease-out 0.4s both;
+}
+
+/* Form Group */
+.fenix-form-group {
+    margin-bottom: 24px;
+    animation: fadeInUp 0.6s ease-out both;
+}
+
+.fenix-form-group:nth-child(1) {
+    animation-delay: 0.4s;
+}
+
+.fenix-form-group:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.fenix-form-group:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.fenix-form-group:nth-child(4) {
+    animation-delay: 0.7s;
+}
+
+.fenix-form-group:nth-child(5) {
+    animation-delay: 0.8s;
+}
+
+.fenix-label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark-700);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.fenix-label .required {
+    color: #e74c3c;
+}
+
+/* Input Fields */
+.fenix-input {
+    width: 100%;
+    padding: 16px 20px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--dark-800);
+    background: var(--light-100);
+    border: 2px solid var(--light-300);
+    border-radius: 12px;
+    outline: none;
+    transition: var(--transition-normal);
+}
+
+.fenix-input::placeholder {
+    color: #999;
+}
+
+.fenix-input:hover {
+    border-color: var(--gold-primary);
+    background: var(--white);
+}
+
+.fenix-input:focus {
+    border-color: var(--gold-primary);
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(218, 165, 32, 0.15);
+}
+
+/* Password Input with Toggle */
+.fenix-password-wrapper {
+    position: relative;
+}
+
+.fenix-password-wrapper .fenix-input {
+    padding-right: 50px;
+}
+
+.fenix-password-toggle {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    padding: 4px;
+    transition: var(--transition-fast);
+}
+
+.fenix-password-toggle:hover {
+    color: var(--gold-primary);
+}
+
+/* Checkbox & Radio */
+.fenix-checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.fenix-checkbox {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--gold-primary);
+    cursor: pointer;
+}
+
+.fenix-checkbox-label {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--dark-700);
+    cursor: pointer;
+}
+
+/* Radio Buttons - Premium Style */
+.fenix-radio-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.fenix-radio-option {
+    flex: 1;
+    min-width: 120px;
+}
+
+.fenix-radio-option input[type="radio"] {
+    display: none;
+}
+
+.fenix-radio-option label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 20px;
+    background: var(--light-100);
+    border: 2px solid var(--light-300);
+    border-radius: 12px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--dark-700);
+    cursor: pointer;
+    transition: var(--transition-normal);
+}
+
+.fenix-radio-option input[type="radio"]:checked+label {
+    background: var(--gold-gradient);
+    border-color: var(--gold-primary);
+    color: var(--white);
+    box-shadow: var(--shadow-gold);
+}
+
+.fenix-radio-option label:hover {
+    border-color: var(--gold-primary);
+    background: rgba(218, 165, 32, 0.1);
+}
+
+/* Buttons */
+.fenix-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 16px 32px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.fenix-btn-primary {
+    background: var(--gold-gradient);
+    color: var(--white);
+    box-shadow: 0 4px 20px rgba(218, 165, 32, 0.4);
+}
+
+.fenix-btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: var(--transition-slow);
+}
+
+.fenix-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(218, 165, 32, 0.5);
+}
+
+.fenix-btn-primary:hover::before {
+    left: 100%;
+}
+
+.fenix-btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Links */
+.fenix-link {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--gold-dark);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition-fast);
+    position: relative;
+}
+
+.fenix-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold-gradient);
+    transition: var(--transition-normal);
+}
+
+.fenix-link:hover {
+    color: var(--gold-primary);
+}
+
+.fenix-link:hover::after {
+    width: 100%;
+}
+
+/* Forgot Password & Register Links */
+.fenix-auth-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.fenix-auth-footer {
+    text-align: center;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--light-300);
+    animation: fadeIn 0.6s ease-out 0.8s both;
+}
+
+.fenix-auth-footer p {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+}
+
+/* Alert Messages */
+.fenix-alert {
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    margin-bottom: 20px;
+    animation: fadeInUp 0.4s ease-out;
+}
+
+.fenix-alert-danger {
+    background: rgba(231, 76, 60, 0.1);
+    border: 1px solid rgba(231, 76, 60, 0.3);
+    color: #c0392b;
+}
+
+.fenix-alert-success {
+    background: rgba(46, 204, 113, 0.1);
+    border: 1px solid rgba(46, 204, 113, 0.3);
+    color: #27ae60;
+}
+
+/* ============================================
+   SIDEBAR / MAIN MENU - PREMIUM STYLE
+   ============================================ */
+
+.fenix-sidebar {
+    width: 280px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--dark-900) 0%, var(--dark-800) 100%);
+    border-right: 1px solid rgba(218, 165, 32, 0.15);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 4px 0 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Sidebar Logo */
+.fenix-sidebar-header {
+    padding: 24px;
+    text-align: center;
+    border-bottom: 1px solid rgba(218, 165, 32, 0.15);
+    animation: fadeIn 0.6s ease-out;
+}
+
+.fenix-sidebar-logo {
+    width: 140px;
+    height: auto;
+    filter: brightness(1.1) drop-shadow(0 2px 10px rgba(218, 165, 32, 0.3));
+    transition: var(--transition-normal);
+}
+
+.fenix-sidebar-logo:hover {
+    transform: scale(1.05);
+    filter: brightness(1.2) drop-shadow(0 4px 20px rgba(218, 165, 32, 0.5));
+}
+
+/* User Profile Section */
+.fenix-sidebar-profile {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid rgba(218, 165, 32, 0.15);
+    animation: slideInLeft 0.6s ease-out 0.2s both;
+}
+
+.fenix-sidebar-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid var(--gold-primary);
+    object-fit: cover;
+    box-shadow: 0 0 15px rgba(218, 165, 32, 0.3);
+}
+
+.fenix-sidebar-user-info {
+    flex: 1;
+}
+
+.fenix-sidebar-username {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    margin: 0 0 4px 0;
+}
+
+.fenix-sidebar-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: #888;
+}
+
+.fenix-sidebar-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2ecc71;
+    animation: pulse 2s infinite;
+}
+
+/* Navigation Menu */
+.fenix-sidebar-nav {
+    flex: 1;
+    padding: 20px 0;
+    overflow-y: auto;
+}
+
+.fenix-sidebar-menu-title {
+    padding: 12px 24px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gold-primary);
+    opacity: 0.8;
+}
+
+.fenix-sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.fenix-sidebar-menu-item {
+    margin: 4px 12px;
+    animation: menuItemSlide 0.5s ease-out both;
+}
+
+.fenix-sidebar-menu-item:nth-child(1) {
+    animation-delay: 0.3s;
+}
+
+.fenix-sidebar-menu-item:nth-child(2) {
+    animation-delay: 0.35s;
+}
+
+.fenix-sidebar-menu-item:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.fenix-sidebar-menu-item:nth-child(4) {
+    animation-delay: 0.45s;
+}
+
+.fenix-sidebar-menu-item:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.fenix-sidebar-menu-item:nth-child(6) {
+    animation-delay: 0.55s;
+}
+
+.fenix-sidebar-menu-item:nth-child(7) {
+    animation-delay: 0.6s;
+}
+
+.fenix-sidebar-menu-item:nth-child(8) {
+    animation-delay: 0.65s;
+}
+
+.fenix-sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    border-radius: 12px;
+    transition: var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.fenix-sidebar-link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--gold-gradient);
+    border-radius: 0 3px 3px 0;
+    transform: scaleY(0);
+    transition: var(--transition-normal);
+}
+
+.fenix-sidebar-link:hover {
+    background: rgba(218, 165, 32, 0.1);
+    color: var(--white);
+    transform: translateX(4px);
+}
+
+.fenix-sidebar-link:hover::before {
+    transform: scaleY(1);
+}
+
+.fenix-sidebar-link:hover .fenix-sidebar-icon {
+    color: var(--gold-primary);
+    transform: scale(1.1);
+}
+
+.fenix-sidebar-link.active {
+    background: var(--gold-gradient);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(218, 165, 32, 0.4);
+}
+
+.fenix-sidebar-link.active::before {
+    display: none;
+}
+
+.fenix-sidebar-link.active .fenix-sidebar-icon {
+    color: var(--white);
+}
+
+.fenix-sidebar-icon {
+    font-size: 20px;
+    width: 24px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+    transition: var(--transition-normal);
+}
+
+/* Sidebar Footer */
+.fenix-sidebar-footer {
+    padding: 20px 24px;
+    border-top: 1px solid rgba(218, 165, 32, 0.15);
+}
+
+.fenix-sidebar-logout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(231, 76, 60, 0.1);
+    border: 1px solid rgba(231, 76, 60, 0.2);
+    border-radius: 12px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: #e74c3c;
+    text-decoration: none;
+    transition: var(--transition-normal);
+}
+
+.fenix-sidebar-logout:hover {
+    background: rgba(231, 76, 60, 0.2);
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .fenix-auth-card {
+        padding: 32px 24px;
+        margin: 16px;
+        border-radius: 20px;
+    }
+
+    .fenix-auth-title {
+        font-size: 24px;
+    }
+
+    .fenix-logo {
+        width: 120px;
+    }
+
+    .fenix-sidebar {
+        width: 100%;
+        transform: translateX(-100%);
+        transition: var(--transition-normal);
+    }
+
+    .fenix-sidebar.active {
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .fenix-auth-card {
+        padding: 24px 20px;
+    }
+
+    .fenix-input {
+        padding: 14px 16px;
+        font-size: 14px;
+    }
+
+    .fenix-btn {
+        padding: 14px 24px;
+        font-size: 14px;
+    }
+
+    .fenix-radio-group {
+        flex-direction: column;
+    }
+
+    .fenix-radio-option {
+        width: 100%;
+    }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+.fenix-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 24px 0;
+    color: #999;
+    font-size: 13px;
+}
+
+.fenix-divider::before,
+.fenix-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--light-300);
+}
+
+.fenix-divider span {
+    padding: 0 16px;
+    font-family: var(--font-body);
+}
+
+/* Hide original preloader in favor of custom */
+.preloader {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%) !important;
+}
+
+.preloader img {
+    animation: pulse 1.5s infinite !important;
+}

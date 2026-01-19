@@ -2,12 +2,13 @@
 
 //header("Location: index.php");
 //die();
-session_start();
+// session_start(); // Убрано - вызывается в header.php
 include("db_connect.php");
 $title = 'Выводы';
+$tablePageLayout = true;
 include("header.php");
-$st = mysql_escape_string($_POST['f_search']);
-$result = mysql_query("select * from users where login='".$_SESSION['login']."'");
+if (isset($_POST['f_search'])) $st = mysql_escape_string($_POST['f_search']); else $st = '';
+// $row уже определен в header.php
 
 	//if ($row['active'] == 1) {
 	if ($row['status'] > -1) {
@@ -127,33 +128,33 @@ jQuery( document ).ready(function( $ ) {
 
                      <div class="col-lg-6">
                         <div class="card mt-5">
-                            <div class="card-header bg-success-subtle">
-                                <strong class="card-title">Запрос на вывод</strong>
+                            <div class="card-header bg-transparent border-bottom border-warning border-opacity-25">
+                                <strong class="card-title text-white">Запрос на вывод</strong>
                             </div>
-                            <div class="card-body">
+                            <div class="card-body rounded-bottom">
                                 <!-- Credit Card -->
                                 <div id="pay-invoice">
                                     <div class="card-body">
                                         <form action="withdraw_b.php" method="post">
-                                            <div class="form-group" style="text-align: center">
-                                                <label for="cc-payment" class="control-label mb-1">Сумма</label>
+                                            <div class="form-group mb-3 text-center">
+                                                <label for="cc-payment" class="control-label mb-1 text-muted">Сумма</label>
                                                 <input name="amount" type="number" class="form-control" min="10" placeholder="Введите сумму QV (мин. 10)" onkeypress="return isNumberKey(event)">
                                             </div>
-											<div class="form-group" style="text-align: center">
-                                                <label for="cc-payment" class="control-label mb-1">ФИО</label>
+											<div class="form-group mb-3 text-center">
+                                                <label for="cc-payment" class="control-label mb-1 text-muted">ФИО</label>
                                                 <input name="fio" type="text" class="form-control" placeholder="Введите свой ФИО">
                                             </div>
-											<div class="form-group" style="text-align: center">
-                                                <label for="cc-payment" class="control-label mb-1">Телефон</label>
+											<div class="form-group mb-3 text-center">
+                                                <label for="cc-payment" class="control-label mb-1 text-muted">Телефон</label>
                                                 <input name="phone" type="text" class="form-control" placeholder="Введите телефон">
                                             </div>
-                                                <div class="form-group has-success" style="text-align: center">
-                                                    <label for="cc-name" class="control-label mb-1">Номер карты</label>
+                                                <div class="form-group has-success mb-4 text-center">
+                                                    <label for="cc-name" class="control-label mb-1 text-muted">Номер карты</label>
                                                     <input name="nomer" type="text" class="form-control" placeholder="Введите номер карты" onkeypress="return isNumberKey(event)">
 													
                                                 </div>
                                                 <div>
-                                                    <input id="payment-button" name="sub_btn" type="submit" class="btn btn-lg btn-primary btn-block" value="Отправить">
+                                                    <input id="payment-button" name="sub_btn" type="submit" class="btn btn-warning w-100 fw-bold" value="Отправить">
 													<?php
 													if ($message2!="") echo $message2;
 													?>
@@ -172,56 +173,38 @@ jQuery( document ).ready(function( $ ) {
 			else {
 				$q = "";
 				if ($st != "") $q = " where login = '".$st."'";
-				$result2 = mysql_query("select * from vyvod_b".$q." order by id desc");
+				$result2 = mysql_query("select * from vyvod_b".$q." order by id desc LIMIT 40");
 			}
 			?>
 				<div class="row">
 						<div class="col-md-12">
 							<div class="card">
-								<div class="card-header bg-success-subtle">
-									<strong class="card-title">Выводы</strong>
+								<div class="card-header bg-transparent border-bottom border-warning border-opacity-25">
+									<strong class="card-title text-white">Выводы</strong>
 								</div>
-								<div class="table-responsive border rounded-1" data-bs-theme="dark">
-									<form method="post" action="withdraw_b.php">
+								<div class="table-responsive rounded-bottom p-3">
+									<form method="post" action="withdraw_b.php" class="mb-3">
 									<div class="input-group">
-									<input type="text" class="form-control rounded-0" name="f_search" placeholder="Введите логин партнера" value="<?= $st ?>">
-									<input type="submit" name="sub_btn" class="btn btn-success rounded-0" value="Поиск">
+									<input type="text" class="form-control" name="f_search" placeholder="Введите логин партнера" value="<?= $st ?>">
+									<button type="submit" name="sub_btn" class="btn btn-warning fw-bold">Поиск</button>
 									</div>
 									</form>
-									<table class="table table-dark table-bordered text-nowrap table-hover customize-table mb-0 align-middle">
-                  						<thead class="text-dark fs-4">
+									<table id="withdraw_bTable" class="table table-hover border-warning border-opacity-10 align-middle" data-table-manager='{"tableName": "withdraw_b", "itemsPerPage": 40, "searchPlaceholder": "Поиск..."}'>
+                  						<thead class="table-light text-dark fw-bold">
 											<tr>
-												<th>Логин</th>
+												<th class="rounded-start">Логин</th>
 												<th>Сумма</th>
 												<th>Телефон</th>
 												<th>Номер карты</th>
 												<th>ФИО</th>
 												<th>Время</th>
 												<th>Статус</th>
-												<?php if ($_SESSION['login'] == '1') echo '<th>Действия</th>'; ?>
+												<?php if ($_SESSION['login'] == '1') echo '<th class="rounded-end">Действия</th>'; else echo '<th class="rounded-end"></th>'; ?>
 											</tr>
 										</thead>
 										<tbody>
-											<?php
-											$statuses = ['<span class="badge bg-warning">В обработке</span>','<span class="badge bg-success">Завершено</span>','<span class="badge bg-danger">Возвращен</span>'];
-											if (mysql_num_rows($result2)>0) {
-												
-												while ($row2 = mysql_fetch_array($result2)) {
-													echo '<tr>';
-													echo '<td>'.$row2['login'].'</td>';
-													echo '<td>'.$row2['amount'].'</td>';
-													echo '<td>'.$row2['phone'].'</td>';
-													echo '<td>'.$row2['karta'].'</td>';
-													echo '<td>'.$row2['fio'].'</td>';
-													echo '<td>'.$row2['post_time'].'</td>';
-													echo '<td>'.($statuses[$row2['status']]).'</td>';
-													if ($_SESSION['login'] == '1') echo '<td><button type="submit" class="btn btn-success withdr" id="'.$row2['id'].'btn" data-id="'.$row2['id'].'" '.(($row2['status']>=1)?'disabled':'').'>Выдача</button></td>';
-													echo '</tr>';
-												}
-												
-											}
-											else echo '<tr><td colspan="7">Нет запросов</td></tr>';
-											?>
+											<!-- Data will be loaded via AJAX -->
+											<tr><td colspan="8" class="text-center py-4"><div class="spinner-border spinner-border-sm text-warning"></div></td></tr>
 										</tbody>
 									</table>
 								</div>
