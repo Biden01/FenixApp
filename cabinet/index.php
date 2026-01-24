@@ -118,6 +118,39 @@ function get_leg_stats($user_id) {
 }
 
 
+// ===== Rank icons and colors for gamification =====
+$rank_icons = [
+    0 => 'ti-user',
+    1 => 'ti-star',
+    2 => 'ti-award',
+    3 => 'ti-medal',
+    4 => 'ti-diamond',
+    5 => 'ti-crown',
+    6 => 'ti-gem',
+    7 => 'ti-building-castle',
+    8 => 'ti-shield-star',
+    9 => 'ti-trophy',
+    10 => 'ti-crown',
+    11 => 'ti-diamond',
+    12 => 'ti-atom'
+];
+
+$rank_colors = [
+    0 => 'secondary',
+    1 => 'secondary',
+    2 => 'info',
+    3 => 'primary',
+    4 => 'secondary',
+    5 => 'warning',
+    6 => 'info',
+    7 => 'danger',
+    8 => 'primary',
+    9 => 'secondary',
+    10 => 'warning',
+    11 => 'info',
+    12 => 'danger'
+];
+
 // ===== Direct referrals =====
 $directs = intval(mysql_result(
     mysql_query("SELECT COUNT(*) as total FROM users WHERE sponsor=".$row['id']." AND status>0"), 0
@@ -189,9 +222,45 @@ $big_branch   = max($left_week + $row['leftsum'], $right_week + $row['rightsum']
 
 
 
-// compute rank based on these stats (but do NOT downgrade)
-//$new_rang = compute_rank_for_user($row, $stats, $milestone, $milestoneRef);
+// Проверка и обновление ранга на основе текущих данных
+// Проверяем все возможные ранги, начиная со следующего
+if ($row['type'] == 1 && $new_rang > 0) {
+    // Создаём массив данных для проверки
+    $check_stats = [
+        'left_total_qv' => $left_all,
+        'right_total_qv' => $right_all,
+        'left_inv_total_qv' => $left_ref,
+        'right_inv_total_qv' => $right_ref
+    ];
 
+    // Проверяем каждый ранг выше текущего
+    $highest_achievable_rank = $new_rang;
+    for ($test_rank = $new_rang + 1; $test_rank <= 12; $test_rank++) {
+        // Проверяем требования для этого ранга
+        $can_achieve = true;
+
+        // Проверка объёма ног
+        if ($left_all < $milestone[$test_rank] || $right_all < $milestone[$test_rank]) {
+            $can_achieve = false;
+        }
+
+        // Проверка личных приглашений
+        if ($left_ref < $milestoneRef[$test_rank] || $right_ref < $milestoneRef[$test_rank]) {
+            $can_achieve = false;
+        }
+
+        if ($can_achieve) {
+            $highest_achievable_rank = $test_rank;
+        } else {
+            break; // Не можем получить этот ранг, прекращаем проверку
+        }
+    }
+
+    // Если можем получить более высокий ранг, обновляем
+    if ($highest_achievable_rank > $new_rang) {
+        $new_rang = $highest_achievable_rank;
+    }
+}
 
 // OPTIONAL: auto-upgrade here as you did before:
 if ($new_rang > $row['rang']) {
@@ -323,6 +392,158 @@ var tableDataNested = [
 </script>
 
 <style>
+/* Gamification Styles */
+.zoom-in {
+    transition: all 0.3s ease;
+}
+
+.zoom-in:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.progress-bar {
+    transition: width 1s ease-in-out;
+}
+
+.card-hover:hover {
+    transform: translateY(-3px);
+    transition: all 0.2s;
+}
+
+/* Rank Roadmap Minimal Styles */
+.rank-roadmap-scroll::-webkit-scrollbar {
+    height: 8px;
+}
+
+.rank-roadmap-scroll::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+.rank-roadmap-scroll::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.rank-roadmap-scroll::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.rank-item-minimal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-width: 100px;
+    transition: transform 0.3s ease;
+}
+
+.rank-item-minimal:hover {
+    transform: translateY(-5px);
+}
+
+.rank-circle-minimal {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Rank States */
+.rank-completed .rank-circle-minimal {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    border: 3px solid #10b981;
+}
+
+.rank-current .rank-circle-minimal {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    border: 3px solid #fbbf24;
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+    animation: pulse-rank 2s ease-in-out infinite;
+}
+
+.rank-next .rank-circle-minimal {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+    border: 3px solid #60a5fa;
+}
+
+.rank-locked .rank-circle-minimal {
+    background: #e2e8f0;
+    color: #94a3b8;
+    border: 3px solid #cbd5e1;
+}
+
+@keyframes pulse-rank {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 12px 30px rgba(245, 158, 11, 0.6);
+    }
+}
+
+.rank-info {
+    text-align: center;
+}
+
+.rank-name {
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 2px;
+    color: #1e293b;
+}
+
+.rank-qv {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.rank-connector {
+    width: 50px;
+    height: 4px;
+    background: #e2e8f0;
+    border-radius: 2px;
+    margin-top: 35px;
+    transition: all 0.3s ease;
+}
+
+.rank-connector.active {
+    background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+}
+
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+/* Highlight active states */
+.rank-completed .rank-name,
+.rank-current .rank-name,
+.rank-next .rank-name {
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.rank-locked .rank-name {
+    color: #94a3b8;
+}
+
+.rank-locked .rank-qv {
+    color: #cbd5e1;
+}
+</style>
 <style>
 /* Converted from SCSS to CSS */
 .org-chart {
@@ -471,7 +692,40 @@ var tableDataNested = [
                       <img src="<?= $avatar ?>" alt="user" class="rounded-circle shadow-sm" width="112" />
                     </div>
                     <h3 class="mb-1 "><?= $row['fio'] ?></h3>
-                    <p class="fs-3"><?= $rangs[$row['rang']] ?></p>
+                    <div class="d-flex align-items-center justify-content-center gap-2 mb-2">
+						<span class="badge bg-<?= $rank_colors[$row['rang']] ?>-subtle text-<?= $rank_colors[$row['rang']] ?> fw-semibold fs-3 px-3 py-2">
+							<i class="ti <?= $rank_icons[$row['rang']] ?> me-1"></i><?= $rangs[$row['rang']] ?>
+						</span>
+						<?php if ($row['rang'] >= 5) { ?>
+							<span class="badge bg-warning-subtle text-warning fs-2" title="VIP ранг">
+								<i class="ti ti-crown"></i>
+							</span>
+						<?php } ?>
+					</div>
+
+					<!-- Achievement Badges -->
+					<div class="d-flex align-items-center justify-content-center gap-1 mb-3 flex-wrap">
+						<?php if ($directs >= 10) { ?>
+							<span class="badge bg-primary-subtle text-primary fs-1" title="10+ прямых партнёров">
+								<i class="ti ti-users-group"></i>
+							</span>
+						<?php } ?>
+						<?php if ($total_bonus >= 1000000) { ?>
+							<span class="badge bg-success-subtle text-success fs-1" title="Заработано 1M+ QV">
+								<i class="ti ti-moneybag"></i>
+							</span>
+						<?php } ?>
+						<?php if ($left_all >= 100000 && $right_all >= 100000) { ?>
+							<span class="badge bg-info-subtle text-info fs-1" title="Сбалансированная структура 100K+">
+								<i class="ti ti-scale"></i>
+							</span>
+						<?php } ?>
+						<?php if ($row['rang'] >= 7) { ?>
+							<span class="badge bg-danger-subtle text-danger fs-1" title="Элитный ранг">
+								<i class="ti ti-diamond"></i>
+							</span>
+						<?php } ?>
+					</div>
 					<?php //} ?>
 					<?= $r_message ?>
 					<p><a href="javascript:void(0)" class="
@@ -557,6 +811,348 @@ var tableDataNested = [
                   </div>
                 </div>
               </div>
+
+			<!-- Gamification: Rank Progress Card -->
+			<?php
+			$current_rank = $row['rang'];
+			$next_rank = $current_rank + 1;
+
+			if ($next_rank <= 12) {
+				$required_qv = $milestone[$next_rank];
+				$required_ref_qv = $milestoneRef[$next_rank];
+
+				$min_leg_qv = min($left_all, $right_all);
+				$min_ref_qv = min($left_ref, $right_ref);
+
+				$qv_progress = ($required_qv > 0) ? min(100, ($min_leg_qv / $required_qv) * 100) : 100;
+				$ref_progress = ($required_ref_qv > 0) ? min(100, ($min_ref_qv / $required_ref_qv) * 100) : 100;
+
+				$qv_remaining = max(0, $required_qv - $min_leg_qv);
+				$ref_remaining = max(0, $required_ref_qv - $min_ref_qv);
+			?>
+			<div class="col-lg-7 col-xl-8">
+				<div class="card border-0 zoom-in bg-primary-subtle shadow-none">
+					<div class="card-body">
+						<div class="text-center">
+							<img src="https://demos.adminmart.com/premium/bootstrap/modernize-bootstrap/package/dist/images/backgrounds/gold.png" width="200" alt="" class="img-fluid mb-4">
+							<p class="fw-semibold fs-3 text-primary mb-1">Прогресс до следующего ранга</p>
+							<h5 class="fw-semibold text-primary mb-0"><?= $rangs[$next_rank] ?></h5>
+						</div>
+
+						<!-- Progress: Team Volume -->
+						<div class="mt-4">
+							<div class="d-flex align-items-center justify-content-between mb-2">
+								<div class="d-flex align-items-center">
+									<div class="bg-primary rounded-circle p-6 me-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+										<i class="ti ti-trophy text-white fs-5"></i>
+									</div>
+									<div>
+										<h6 class="mb-0 fw-semibold fs-4">Объём команды (min нога)</h6>
+										<p class="mb-0 text-muted fs-3"><?= number_format($min_leg_qv) ?> / <?= number_format($required_qv) ?> QV</p>
+									</div>
+								</div>
+								<div class="text-end">
+									<h5 class="mb-0 fw-semibold text-<?= $qv_remaining == 0 ? 'success' : 'dark' ?>"><?= $qv_remaining == 0 ? '✓' : '-'.number_format($qv_remaining) ?> QV</h5>
+									<p class="mb-0 text-muted fs-2"><?= number_format($qv_progress, 1) ?>%</p>
+								</div>
+							</div>
+							<div class="progress bg-primary-subtle" style="height: 10px;">
+								<div class="progress-bar bg-primary" role="progressbar" style="width: <?= $qv_progress ?>%" aria-valuenow="<?= $qv_progress ?>" aria-valuemin="0" aria-valuemax="100"></div>
+							</div>
+						</div>
+
+						<!-- Progress: Personal Invites Volume -->
+						<?php if ($required_ref_qv > 0) { ?>
+						<div class="mt-4">
+							<div class="d-flex align-items-center justify-content-between mb-2">
+								<div class="d-flex align-items-center">
+									<div class="bg-success rounded-circle p-6 me-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+										<i class="ti ti-users text-white fs-5"></i>
+									</div>
+									<div>
+										<h6 class="mb-0 fw-semibold fs-4">Личные приглашения (min нога)</h6>
+										<p class="mb-0 text-muted fs-3"><?= number_format($min_ref_qv) ?> / <?= number_format($required_ref_qv) ?> QV</p>
+									</div>
+								</div>
+								<div class="text-end">
+									<h5 class="mb-0 fw-semibold text-<?= $ref_remaining == 0 ? 'success' : 'dark' ?>"><?= $ref_remaining == 0 ? '✓' : '-'.number_format($ref_remaining) ?> QV</h5>
+									<p class="mb-0 text-muted fs-2"><?= number_format($ref_progress, 1) ?>%</p>
+								</div>
+							</div>
+							<div class="progress bg-success-subtle" style="height: 10px;">
+								<div class="progress-bar bg-success" role="progressbar" style="width: <?= $ref_progress ?>%" aria-valuenow="<?= $ref_progress ?>" aria-valuemin="0" aria-valuemax="100"></div>
+							</div>
+						</div>
+						<?php } ?>
+
+						<!-- Rank Rewards Preview -->
+						<?php
+						$r_premiya_next = '';
+						if ($next_rank == 1) $r_premiya_next = '1 товар';
+						if ($next_rank == 2) $r_premiya_next = '3 товара';
+						if ($next_rank == 3) $r_premiya_next = '2 товара + 70,000 ₸';
+						if ($next_rank == 4) $r_premiya_next = '2 товара + 250,000 ₸';
+						if ($next_rank == 5) $r_premiya_next = '600,000 ₸';
+						if ($next_rank == 6) $r_premiya_next = 'Путешествие на 1-го';
+						if ($next_rank == 7) $r_premiya_next = 'Путешествие на 2-х';
+						if ($next_rank == 8) $r_premiya_next = 'Авто с салона - 25000 QV';
+						if ($next_rank == 9) $r_premiya_next = '2-х комн. квартира';
+						if ($next_rank == 10) $r_premiya_next = '120,000 QV бонус';
+						if ($next_rank == 11) $r_premiya_next = '300,000 QV бонус';
+						if ($next_rank == 12) $r_premiya_next = '350,000 QV бонус';
+						?>
+						<div class="mt-4 p-3 rounded bg-white">
+							<div class="d-flex align-items-center">
+								<i class="ti ti-gift text-warning fs-7 me-2"></i>
+								<div>
+									<p class="mb-0 text-muted fs-3">Награда за ранг</p>
+									<h6 class="mb-0 fw-semibold text-dark"><?= $r_premiya_next ?></h6>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<?php } else { ?>
+			<div class="col-lg-7 col-xl-8">
+				<div class="card border-0 zoom-in bg-success-subtle shadow-none">
+					<div class="card-body text-center">
+						<img src="https://demos.adminmart.com/premium/bootstrap/modernize-bootstrap/package/dist/images/backgrounds/gold.png" width="200" alt="" class="img-fluid mb-4">
+						<h4 class="fw-semibold text-success mb-2">🎉 Поздравляем!</h4>
+						<p class="text-muted fs-4">Вы достигли максимального ранга - <?= $rangs[$current_rank] ?>!</p>
+					</div>
+				</div>
+			</div>
+			<?php } ?>
+
+			<!-- Quick Stats & Achievements -->
+			<div class="col-lg-6">
+				<div class="card">
+					<div class="card-body">
+						<h5 class="card-title fw-semibold mb-4">
+							<i class="ti ti-target text-success me-2"></i>Мини-цели
+						</h5>
+						<div class="d-flex flex-column gap-3">
+							<?php
+							// Define mini-goals based on current progress
+							$mini_goals = [];
+
+							// Goal 1: Next direct referral milestone
+							$direct_milestones = [5, 10, 20, 50, 100];
+							foreach ($direct_milestones as $dm) {
+								if ($directs < $dm) {
+									$mini_goals[] = [
+										'title' => 'Пригласить '.($dm - $directs).' партнёров',
+										'progress' => ($directs / $dm) * 100,
+										'current' => $directs,
+										'target' => $dm,
+										'icon' => 'ti-users',
+										'color' => 'primary',
+										'unit' => 'партнёров'
+									];
+									break;
+								}
+							}
+
+							// Goal 2: Balance structure (make weaker leg closer to stronger)
+							if ($left_all != $right_all) {
+								$weaker_leg = min($left_all, $right_all);
+								$stronger_leg = max($left_all, $right_all);
+								$target_balance = ceil($stronger_leg * 0.8); // 80% balance goal
+
+								if ($weaker_leg < $target_balance) {
+									$mini_goals[] = [
+										'title' => 'Сбалансировать структуру',
+										'progress' => ($weaker_leg / $target_balance) * 100,
+										'current' => $weaker_leg,
+										'target' => $target_balance,
+										'icon' => 'ti-scale',
+										'color' => 'info',
+										'unit' => 'QV'
+									];
+								}
+							}
+
+							// Goal 3: Reach next bonus milestone
+							$bonus_milestones = [10000, 50000, 100000, 500000, 1000000];
+							foreach ($bonus_milestones as $bm) {
+								if ($total_bonus < $bm) {
+									$mini_goals[] = [
+										'title' => 'Заработать '.number_format($bm).' QV',
+										'progress' => ($total_bonus / $bm) * 100,
+										'current' => $total_bonus,
+										'target' => $bm,
+										'icon' => 'ti-coin',
+										'color' => 'warning',
+										'unit' => 'QV'
+									];
+									break;
+								}
+							}
+
+							// Display up to 3 mini-goals
+							$shown = 0;
+							foreach (array_slice($mini_goals, 0, 3) as $goal) {
+								$shown++;
+							?>
+								<div class="d-flex align-items-center">
+									<div class="bg-<?= $goal['color'] ?>-subtle rounded-circle p-6 me-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 45px; height: 45px;">
+										<i class="ti <?= $goal['icon'] ?> text-<?= $goal['color'] ?> fs-6"></i>
+									</div>
+									<div class="flex-grow-1">
+										<div class="d-flex justify-content-between align-items-center mb-1">
+											<h6 class="mb-0 fs-4 fw-semibold"><?= $goal['title'] ?></h6>
+											<span class="badge bg-<?= $goal['color'] ?>-subtle text-<?= $goal['color'] ?> fs-2"><?= number_format($goal['progress'], 0) ?>%</span>
+										</div>
+										<div class="progress bg-<?= $goal['color'] ?>-subtle mb-1" style="height: 6px;">
+											<div class="progress-bar bg-<?= $goal['color'] ?>" role="progressbar" style="width: <?= min(100, $goal['progress']) ?>%"></div>
+										</div>
+										<small class="text-muted"><?= number_format($goal['current']) ?> / <?= number_format($goal['target']) ?> <?= $goal['unit'] ?></small>
+									</div>
+								</div>
+							<?php } ?>
+
+							<?php if ($shown == 0) { ?>
+								<div class="text-center py-4">
+									<i class="ti ti-trophy fs-8 text-success mb-2"></i>
+									<p class="text-muted mb-0">Все мини-цели выполнены! 🎉</p>
+								</div>
+							<?php } ?>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Team Growth Stats -->
+			<div class="col-lg-6">
+				<div class="card">
+					<div class="card-body">
+						<h5 class="card-title fw-semibold mb-4">
+							<i class="ti ti-chart-dots text-info me-2"></i>Статистика структуры
+						</h5>
+						<div class="row">
+							<div class="col-6 mb-3">
+								<div class="text-center p-3 rounded bg-primary-subtle">
+									<i class="ti ti-arrows-left-right fs-7 text-primary mb-2"></i>
+									<h4 class="mb-0 fw-semibold text-primary"><?= number_format($left_all + $right_all) ?></h4>
+									<p class="mb-0 text-muted fs-3">Общий объём</p>
+								</div>
+							</div>
+							<div class="col-6 mb-3">
+								<div class="text-center p-3 rounded bg-success-subtle">
+									<i class="ti ti-users fs-7 text-success mb-2"></i>
+									<h4 class="mb-0 fw-semibold text-success"><?= $directs ?></h4>
+									<p class="mb-0 text-muted fs-3">Прямые партнёры</p>
+								</div>
+							</div>
+							<div class="col-6">
+								<div class="text-center p-3 rounded bg-warning-subtle">
+									<i class="ti ti-arrow-left fs-7 text-warning mb-2"></i>
+									<h4 class="mb-0 fw-semibold text-warning"><?= number_format($left_all) ?></h4>
+									<p class="mb-0 text-muted fs-3">Левая ветка</p>
+								</div>
+							</div>
+							<div class="col-6">
+								<div class="text-center p-3 rounded bg-info-subtle">
+									<i class="ti ti-arrow-right fs-7 text-info mb-2"></i>
+									<h4 class="mb-0 fw-semibold text-info"><?= number_format($right_all) ?></h4>
+									<p class="mb-0 text-muted fs-3">Правая ветка</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Rank Roadmap - Минималистичный дизайн -->
+			<div class="col-lg-12">
+				<div class="card rank-roadmap-card">
+					<div class="card-body p-4">
+						<div class="d-flex align-items-center justify-content-between mb-4">
+							<h5 class="mb-0 fw-semibold">
+								<i class="ti ti-trophy me-2"></i>Карта рангов
+							</h5>
+							<span class="badge bg-primary-subtle text-primary"><?= $current_rank ?> / 12</span>
+						</div>
+
+						<div class="rank-roadmap-scroll" style="overflow-x: auto; overflow-y: hidden; padding: 20px 0;">
+							<div class="d-flex align-items-center" style="min-width: max-content; gap: 15px;">
+								<?php
+								for ($r = 1; $r <= 12; $r++) {
+									$is_current = ($r == $current_rank);
+									$is_completed = ($r < $current_rank);
+									$is_next = ($r == $next_rank && $next_rank <= 12);
+
+									// Определяем класс состояния и иконку
+									$icon_class = isset($rank_icons[$r]) ? $rank_icons[$r] : 'ti-star';
+
+									if ($is_completed) {
+										$status_class = 'rank-completed';
+									} elseif ($is_current) {
+										$status_class = 'rank-current';
+									} elseif ($is_next) {
+										$status_class = 'rank-next';
+									} else {
+										$status_class = 'rank-locked';
+									}
+								?>
+									<div class="rank-item-minimal text-center <?= $status_class ?>" style="position: relative;">
+										<div class="rank-circle-minimal position-relative">
+											<i class="ti <?= $icon_class ?>"></i>
+											<?php if ($is_completed) { ?>
+												<div style="position: absolute; bottom: -3px; right: -3px; background: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
+													<i class="ti ti-check" style="color: #10b981; font-size: 14px; font-weight: bold;"></i>
+												</div>
+											<?php } ?>
+											<?php if ($status_class == 'rank-locked') { ?>
+												<div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(226, 232, 240, 0.7); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+													<i class="ti ti-lock" style="color: #94a3b8; font-size: 1.2rem;"></i>
+												</div>
+											<?php } ?>
+										</div>
+										<div class="rank-info">
+											<div class="rank-name"><?= $rangs[$r] ?></div>
+											<div class="rank-qv"><?= number_format($milestone[$r]) ?> QV</div>
+										</div>
+										<?php if ($is_current) { ?>
+											<div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%);">
+												<span class="badge text-white fw-bold" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); font-size: 9px; padding: 3px 8px; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);">
+													⭐ ВАШ
+												</span>
+											</div>
+										<?php } ?>
+									</div>
+
+									<?php if ($r < 12) { ?>
+										<div class="rank-connector <?= $is_completed ? 'active' : '' ?>"></div>
+									<?php } ?>
+								<?php } ?>
+							</div>
+						</div>
+
+						<!-- Легенда -->
+						<div class="d-flex gap-3 mt-4 flex-wrap justify-content-center">
+							<div class="d-flex align-items-center gap-2">
+								<div class="legend-dot bg-success"></div>
+								<small class="text-muted">Завершено</small>
+							</div>
+							<div class="d-flex align-items-center gap-2">
+								<div class="legend-dot bg-warning"></div>
+								<small class="text-muted">Текущий</small>
+							</div>
+							<div class="d-flex align-items-center gap-2">
+								<div class="legend-dot bg-primary"></div>
+								<small class="text-muted">Следующий</small>
+							</div>
+							<div class="d-flex align-items-center gap-2">
+								<div class="legend-dot bg-secondary"></div>
+								<small class="text-muted">Заблокирован</small>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
 			<?php
 			if ($row['type'] == 1) {
 			?>
@@ -753,190 +1349,7 @@ var tableDataNested = [
 			<?php
 			if ($row['type'] == 1) {
 			?>
-					<div class="row">
-						<div class="product-content mt-1">
-							<nav>
-								<ul class="nav nav-tabs nav-tabs-custom nav-primary" id="nav-tab" role="tablist">
-									<li class="nav-item">
-										<a class="nav-link active" id="nav-speci-tab" data-bs-toggle="tab" href="#nav-speci" role="tab" aria-controls="nav-speci" aria-selected="true">Бинарная структура</a>
-									</li>
-									<li class="nav-item">
-										<a class="nav-link" id="nav-additional-tab" data-bs-toggle="tab" href="#nav-additional" role="tab" aria-controls="nav-additional" aria-selected="false">Линейная</a>
-									</li>
-								</ul>
-							</nav>
-							<div class="tab-content border border-top-0 p-4" id="nav-tabContent" style="overflow: auto">
-								<div class="tab-pane fade show active" id="nav-speci" role="tabpanel" aria-labelledby="nav-speci-tab">
-								<div style="width: 1120px">
-									<div class="pg-orgchart">
-	<div class="row text-center">
-	<form method="post" action="index.php">
-		<input type="text" name="user_id" placeholder="Введите ID">
-		<input type="submit" name="sub_search" class="btn btn-warning" value="Поиск">
-	</form>
-	</div>
-	<div class="org-chart">
-	<ul>
-	  <?php
-		if ($u_id > 0) {
-                    $masterLogin = ''.$u_id;
-                    $nodeUser = mysql_fetch_array(mysql_query("SELECT * FROM users WHERE login='".$masterLogin."'"));
-                } else {
-                    $masterLogin = $_SESSION['login'];
-                    $nodeUser = $row;
-                }
-
-                if ($nodeUser['status'] > 0) {
-    // root stats
-    $rootStats      = getWeeklyLegStats($nodeUser['id']);
-    $rootLeftWeek   = $rootStats['left']  + floatval($nodeUser['leftsum']);
-    $rootRightWeek  = $rootStats['right'] + floatval($nodeUser['rightsum']);
-    $rootLeftCnt    = $rootStats['left_count'];
-    $rootRightCnt   = $rootStats['right_count'];
-	$rootUserStats    = get_user_stats($nodeUser['id']);
-	$rootLeftAll   		= $rootUserStats['left_total'];
-    $rootRightAll  		= $rootUserStats['right_total'];
-    $rootLeftRefAll   = $rootUserStats['left_ref_vol'];
-    $rootRightRefAll  = $rootUserStats['right_ref_vol'];
-    $rootLeftCntAll   = $rootUserStats['left_ref_count'];
-    $rootRightCntAll  = $rootUserStats['right_ref_count'];
-
-    $avatarRoot = is_file('assets/images/avatars/'.$nodeUser['id'].'.png')
-        ? 'assets/images/avatars/'.$nodeUser['id'].'.png'
-        : 'assets/images/users/userbot.png';
-
-    echo '<li>
-    <div class="user">
-      <a href="index.php?uid='.$nodeUser['login'].'"><img src="'.$avatarRoot.'" class="img-responsive" /></a>
-      <div class="d-flex justify-content-between mb-2"><span class="badge bg-info">левая</span><span class="badge bg-info">правая</span></div>
-      <div class="d-flex justify-content-between"><span class="badge bg-warning">'.$rootLeftAll.' QV</span><span class="badge bg-warning">'.$rootRightAll.' QV</span></div>
-	  <div class="d-flex justify-content-between mt-2"><span class="badge bg-success">'.$rootLeftRefAll.'</span><span class="badge bg-success">'.$rootRightRefAll.'</span></div>
-	  <div class="d-flex justify-content-between mt-2"><span class="badge bg-info">'.$rootLeftCntAll.'</span><span class="badge bg-info">'.$rootRightCntAll.'</span></div>
-      <div class="name"><a href="index.php?uid='.$nodeUser['login'].'">#'.$nodeUser['login'].'</a></div>
-      <div class="name">'.$nodeUser['fio'].'</div>
-	  <div class="role"><span class="badge bg-warning">'.$types[$nodeUser['type']].'</span></div>
-	  <div class="role"><span class="badge bg-primary">'.$rangs[$nodeUser['rang']].'</span></div>
-      <div class="role"><span class="badge bg-success">'.$statuses[$nodeUser['status']].'</span></div>
-      <a class="manager" href="#">'.$statuses[$nodeUser['status2']].'/'.$qu[$nodeUser['status2']].' QV</a>
-    </div>';
-
-    // --- children of root (1 level down) using matrix_0 ---
-    $resChildren = mysql_query("
-        SELECT u.*, m.leg
-        FROM binary_tree as m
-        JOIN users u ON u.id = m.user_id
-        WHERE m.parent_id = ".$nodeUser['id']."
-        ORDER BY m.leg ASC, u.id ASC
-    ");
-
-    if ($resChildren && mysql_num_rows($resChildren) > 0) {
-        echo '<ul>';
-        while ($childUser = mysql_fetch_array($resChildren)) {
-
-            $childStats        = getWeeklyLegStats($childUser['id']);
-            $left_child_total  = $childStats['left']  + floatval($childUser['leftsum']);
-            $right_child_total = $childStats['right'] + floatval($childUser['rightsum']);
-            $left_child_cnt    = $childStats['left_count'];
-            $right_child_cnt   = $childStats['right_count'];
-			
-			$childUserStats    = get_user_stats($childUser['id']);
-			$childLeftAll   	= $childUserStats['left_total'];
-    		$childRightAll  	= $childUserStats['right_total'];
-			$childLeftRefAll   = $childUserStats['left_ref_vol'];
-			$childRightRefAll  = $childUserStats['right_ref_vol'];
-			$childLeftCntAll   = $childUserStats['left_ref_count'];
-			$childRightCntAll  = $childUserStats['right_ref_count'];
-
-            $childAvatar = is_file('assets/images/avatars/'.$childUser['id'].'.png')
-                ? 'assets/images/avatars/'.$childUser['id'].'.png'
-                : 'assets/images/users/userbot.png';
-
-            echo '<li>
-            <div class="user">
-              <a href="index.php?uid='.$childUser['login'].'"><img src="'.$childAvatar.'" class="img-responsive" /></a>
-              <div class="d-flex justify-content-between mb-2"><span class="badge bg-info">левая</span><span class="badge bg-info">правая</span></div>
-              <div class="d-flex justify-content-between"><span class="badge bg-warning">'.$childLeftAll.' QV</span><span class="badge bg-warning">'.$childRightAll.' QV</span></div>
-			  <div class="d-flex justify-content-between mt-2"><span class="badge bg-success">'.$childLeftRefAll.'</span><span class="badge bg-success">'.$childRightRefAll.'</span></div>
-			  <div class="d-flex justify-content-between mt-2"><span class="badge bg-info">'.$childLeftCntAll.'</span><span class="badge bg-info">'.$childRightCntAll.'</span></div>
-              <div class="name"><a href="index.php?uid='.$childUser['login'].'">#'.$childUser['login'].'</a></div>
-              <div class="name">'.$childUser['fio'].'</div>
-			  <div class="role"><span class="badge bg-warning">'.$types[$childUser['type']].'</span></div>
-			  <div class="role"><span class="badge bg-primary">'.$rangs[$childUser['rang']].'</span></div>
-              <div class="role"><span class="badge bg-success">'.$statuses[$childUser['status']].'</span></div>
-              <a class="manager" href="#">'.$statuses[$childUser['status2']].'/'.$qu[$childUser['status2']].' QV</a>
-            </div>';
-
-            // --- grandchildren (2nd level down) using matrix_0 ---
-            $resGrand = mysql_query("
-                SELECT u.*, m.leg
-                FROM binary_tree as m
-                JOIN users u ON u.id = m.user_id
-                WHERE m.parent_id = ".$childUser['id']."
-                ORDER BY m.leg ASC, u.id ASC
-            ");
-
-            if ($resGrand && mysql_num_rows($resGrand) > 0) {
-                echo '<ul>';
-                while ($gUser = mysql_fetch_array($resGrand)) {
-
-                    $gStats           = getWeeklyLegStats($gUser['id']);
-                    $left_g_total     = $gStats['left']  + floatval($gUser['leftsum']);
-                    $right_g_total    = $gStats['right'] + floatval($gUser['rightsum']);
-                    $left_g_cnt       = $gStats['left_count'];
-                    $right_g_cnt      = $gStats['right_count'];
 					
-					$gChildUserStats    = get_user_stats($gUser['id']);
-					$gChildLeftAll   	= $gChildUserStats['left_total'];
-    				$gChildRightAll  	= $gChildUserStats['right_total'];
-					$gChildLeftRefAll   = $gChildUserStats['left_ref_vol'];
-					$gChildRightRefAll  = $gChildUserStats['right_ref_vol'];
-					$gChildLeftCntAll   = $gChildUserStats['left_ref_count'];
-					$gChildRightCntAll  = $gChildUserStats['right_ref_count'];
-
-                    $gAvatar = is_file('assets/images/avatars/'.$gUser['id'].'.png')
-                        ? 'assets/images/avatars/'.$gUser['id'].'.png'
-                        : 'assets/images/users/userbot.png';
-
-                    echo '<li>
-                      <div class="user">
-                        <a href="index.php?uid='.$gUser['login'].'"><img src="'.$gAvatar.'" class="img-responsive" /></a>
-                        <div class="d-flex justify-content-between mb-2"><span class="badge bg-info">левая</span><span class="badge bg-info">правая</span></div>
-                        <div class="d-flex justify-content-between"><span class="badge bg-warning">'.$gChildLeftAll.' QV</span><span class="badge bg-warning">'.$gChildRightAll.' QV</span></div>
-	  					<div class="d-flex justify-content-between mt-2"><span class="badge bg-success">'.$gChildLeftRefAll.'</span><span class="badge bg-success">'.$gChildRightRefAll.'</span></div>
-			  			<div class="d-flex justify-content-between mt-2"><span class="badge bg-info">'.$gChildLeftCntAll.'</span><span class="badge bg-info">'.$gChildRightCntAll.'</span></div>
-                        <div class="name"><a href="index.php?uid='.$gUser['login'].'">#'.$gUser['login'].'</a></div>
-                        <div class="name">'.$gUser['fio'].'</div>
-						  <div class="role"><span class="badge bg-warning">'.$types[$gUser['type']].'</span></div>
-						  <div class="role"><span class="badge bg-primary">'.$rangs[$gUser['rang']].'</span></div>
-                        <div class="role"><span class="badge bg-success">'.$statuses[$gUser['status']].'</span></div>
-                        <a class="manager" href="#">'.$statuses[$gUser['status2']].'/'.$qu[$gUser['status2']].' QV</a>
-                      </div>
-                    </li>';
-                }
-                echo '</ul>';
-            }
-
-            echo '</li>';
-        }
-        echo '</ul>';
-    }
-
-    echo '</li>';
-}
-                ?>
-    </ul>
-	</div>
-</div>
-								</div>
-								</div>
-								<div class="tab-pane fade" id="nav-additional" role="tabpanel" aria-labelledby="nav-additional-tab">
-									<div class="table-responsive">
-										<div id="example-table"></div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
 			  		<?php } ?>
                 </div>
                 <!-- container-fluid -->
@@ -1062,6 +1475,41 @@ table.on("rowClick", function(e, row) {
   <!-- solar icons -->
   <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
   <script src="../assets/js/dashboards/dashboard1.js"></script>
+
+  <!-- Gamification Scripts -->
+  <script>
+	// Animate progress bars and rank roadmap on load
+	document.addEventListener('DOMContentLoaded', function() {
+		// Smooth scroll for rank roadmap to center current rank
+		const roadmapScroll = document.querySelector('.rank-roadmap-scroll');
+		if (roadmapScroll) {
+			const currentRank = roadmapScroll.querySelector('.rank-current');
+			if (currentRank) {
+				setTimeout(() => {
+					const containerWidth = roadmapScroll.offsetWidth;
+					const elementLeft = currentRank.offsetLeft;
+					const elementWidth = currentRank.offsetWidth;
+					const scrollLeft = elementLeft - (containerWidth / 2) + (elementWidth / 2);
+
+					roadmapScroll.scrollTo({
+						left: Math.max(0, scrollLeft),
+						behavior: 'smooth'
+					});
+				}, 500);
+			}
+		}
+
+		// Animate progress bars with smooth transition
+		const progressBars = document.querySelectorAll('.progress-bar');
+		progressBars.forEach((bar, index) => {
+			const width = bar.style.width;
+			bar.style.width = '0%';
+			setTimeout(() => {
+				bar.style.width = width;
+			}, 200 + (index * 100));
+		});
+	});
+  </script>
 </body>
 
 </html>

@@ -1,10 +1,10 @@
 <?php
 date_default_timezone_set('Asia/Almaty');
 
-$milestone    = [0, 1000, 3000, 10500, 25000, 60000, 90000, 250000, 900000, 3000000, 8000000, 24000000];
-$milestoneRef = [0,  100,  300,   700,   1500,  2500,  4500,   8500,   16500,   32500,   64500,   128500];
-$rangs    = ['', 'Manager', 'Director', 'Silver Director', 'Gold Director', 'Diamond Director', 'President', 'Consul', 'Silver Consul', 'Gold Consul', 'Diamond', 'Gold Diamond'];
-$MAX_RANK = 11;
+$milestone    = [0, 900, 1000, 3000, 10500, 25000, 60000, 90000, 250000, 900000, 3000000, 8000000, 24000000];
+$milestoneRef = [0,   0,  100,  200,   400,   800,  1000,  2000,   4000,    8000,   16000,   32000,   64000];
+$rangs    = ['', 'Partner', 'Manager', 'Director', 'Silver', 'Gold', 'Diamond', 'President', 'Consul', 'Silver Consul', 'Gold Consul Central', 'Diamond Consul', 'Gold Diamond'];
+$MAX_RANK = 12;
 
 function rq($sql) {
     $res = mysql_query($sql);
@@ -18,17 +18,18 @@ function get_rank_award($rank) {
     $r_premiya = '';
     $r_bonus   = 0;
     switch ($rank) {
-        case 1:  $r_premiya='3 товара'; $r_bonus=0; break;
-        case 2:  $r_premiya='2 товара + 70000 тг'; $r_bonus=70000; break;
-        case 3:  $r_premiya='2 товара + 250000 тг'; $r_bonus=250000; break;
-        case 4:  $r_premiya='600000 тг'; $r_bonus=600000; break;
-        case 5:  $r_premiya='Путешествие на 1-го'; $r_bonus=0; break;
-        case 6:  $r_premiya='Путешествие на 2-х'; $r_bonus=0; break;
-        case 7:  $r_premiya='Авто с салона - 25000 QV'; $r_bonus=0; break;
-        case 8:  $r_premiya='2-х комн. квартира - 45000 QV'; $r_bonus=60000000; break;
-        case 9:  $r_premiya='120000 QV'; $r_bonus=130000000; break;
-        case 10: $r_premiya='300000 QV'; $r_bonus=150000000; break;
-        case 11: $r_premiya='350000 QV'; $r_bonus=150000000; break;
+        case 1:  $r_premiya='1 товар'; $r_bonus=0; break;                              // Partner
+        case 2:  $r_premiya='3 товара'; $r_bonus=0; break;                             // Manager
+        case 3:  $r_premiya='2 товара + 70000 тг'; $r_bonus=70000; break;              // Director
+        case 4:  $r_premiya='2 товара + 250000 тг'; $r_bonus=250000; break;            // Silver
+        case 5:  $r_premiya='600000 тг'; $r_bonus=600000; break;                       // Gold
+        case 6:  $r_premiya='Путешествие на 1-го'; $r_bonus=0; break;                  // Diamond
+        case 7:  $r_premiya='Путешествие на 2-х'; $r_bonus=0; break;                   // President
+        case 8:  $r_premiya='Авто с салона - 25000 QV'; $r_bonus=0; break;             // Consul
+        case 9:  $r_premiya='2-х комн. квартира - 45000 QV'; $r_bonus=60000000; break; // Silver Consul
+        case 10: $r_premiya='120000 QV'; $r_bonus=130000000; break;                    // Gold Consul Central
+        case 11: $r_premiya='300000 QV'; $r_bonus=150000000; break;                    // Diamond Consul
+        case 12: $r_premiya='350000 QV'; $r_bonus=150000000; break;                    // Gold Diamond
     }
     return array($r_premiya, $r_bonus);
 }

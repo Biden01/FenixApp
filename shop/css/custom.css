@@ -32,7 +32,8 @@
   --text-primary: #ffffff;
   --text-secondary: #e0e0e0;
   --text-muted: rgba(255, 255, 255, 0.6);
-  --border-color: rgba(212, 175, 55, 0.2);
+  --border-color: rgba(212, 175, 55, 0.25);
+  --border-color-strong: rgba(212, 175, 55, 0.35);
 }
 
 /* Override Bootstrap Variables */
@@ -51,11 +52,23 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* Gold Text Effect */
+/* Light theme - use gradient */
+[data-bs-theme="light"] .gold-text,
+[data-bs-theme="light"] .text-gold,
 .gold-text, .text-gold {
   background: var(--gold-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+/* Dark theme - use solid light gold color for better contrast */
+[data-bs-theme="dark"] .gold-text,
+[data-bs-theme="dark"] .text-gold {
+  color: var(--gold-light);
+  background: none;
+  -webkit-text-fill-color: unset;
+  background-clip: unset;
 }
 
 /* ================================
@@ -106,8 +119,19 @@ h1, h2, h3, h4, h5, h6,
   background-color: var(--bg-surface) !important;
 }
 
+/* Enhanced focus state for dark theme */
+[data-bs-theme="dark"] .form-control:focus {
+  border-color: var(--gold-light) !important;
+  box-shadow: 0 0 0 0.3rem rgba(244, 208, 63, 0.35) !important;
+}
+
 .form-control::placeholder {
   color: var(--text-muted) !important;
+}
+
+/* Placeholder text in dark theme - make it more visible */
+[data-bs-theme="dark"] .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.5) !important;
 }
 
 .input-group-text {

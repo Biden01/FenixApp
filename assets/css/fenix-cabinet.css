@@ -827,6 +827,14 @@ body.table-page .card {
     display: flex;
     flex-direction: column;
     margin: 0;
+    height: 100%;
+    border-radius: 12px !important;
+}
+
+body.table-page .card-header {
+    flex: 0 0 auto;
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(218, 165, 32, 0.15);
 }
 
 body.table-page .card-body {
@@ -834,9 +842,19 @@ body.table-page .card-body {
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    padding: 0 !important;
 }
 
 /* Таблица на весь доступный экран */
+body.table-page .table-responsive {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: auto;
+    margin: 0;
+}
+
 .table-responsive {
     width: 100%;
     overflow-x: auto;
@@ -851,14 +869,17 @@ body.table-page .card-body {
     margin: 0;
 }
 
-/* Стили ячеек - с переносом текста */
+/* Стили ячеек - с переносом текста и увеличенными размерами */
 .table th,
 .table td {
-    padding: 12px 8px;
+    padding: 16px 12px;
     vertical-align: middle;
     white-space: normal;
     word-wrap: break-word;
     overflow-wrap: break-word;
+    font-size: 1rem;
+    line-height: 1.6;
+    min-height: 60px;
 }
 
 /* Колонки с классами для ограничения ширины */
@@ -878,6 +899,9 @@ body.table-page .card-body {
     top: 0;
     z-index: 10;
     background: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    padding: 18px 12px;
 }
 
 /* Дополнительно для темной темы */
@@ -888,4 +912,308 @@ body.table-page .card-body {
 /* Дополнительно для светлой темы */
 [data-bs-theme="light"] .table thead th {
     background: #F9FAFB;
+}
+
+/* ============================================ */
+/* МИНИМАЛИСТИЧНАЯ КАРТА РАНГОВ */
+/* ============================================ */
+
+/* Scroll container */
+.rank-roadmap-scroll::-webkit-scrollbar {
+    height: 6px;
+}
+
+[data-bs-theme="dark"] .rank-roadmap-scroll::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+}
+
+[data-bs-theme="light"] .rank-roadmap-scroll::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 3px;
+}
+
+[data-bs-theme="dark"] .rank-roadmap-scroll::-webkit-scrollbar-thumb {
+    background: rgba(218, 165, 32, 0.3);
+    border-radius: 3px;
+}
+
+[data-bs-theme="light"] .rank-roadmap-scroll::-webkit-scrollbar-thumb {
+    background: rgba(218, 165, 32, 0.4);
+    border-radius: 3px;
+}
+
+.rank-roadmap-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-primary);
+}
+
+/* Rank item */
+.rank-item-minimal {
+    min-width: 100px;
+    transition: transform 0.3s ease;
+}
+
+.rank-item-minimal:hover {
+    transform: translateY(-5px);
+}
+
+/* Rank circle */
+.rank-circle-minimal {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.rank-circle-minimal i {
+    font-size: 1.5rem;
+}
+
+/* Rank info */
+.rank-info {
+    margin-top: 8px;
+}
+
+.rank-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.rank-qv {
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
+
+/* Rank connector line */
+.rank-connector {
+    width: 40px;
+    height: 2px;
+    margin-top: 30px;
+    transition: all 0.3s ease;
+}
+
+/* Legend dot */
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+/* ===== DARK THEME ===== */
+[data-bs-theme="dark"] .rank-roadmap-card {
+    background: linear-gradient(145deg, rgba(25, 25, 40, 0.95) 0%, rgba(18, 18, 30, 0.95) 100%);
+    border: 1px solid rgba(218, 165, 32, 0.15);
+}
+
+/* Completed ranks */
+[data-bs-theme="dark"] .rank-completed .rank-circle-minimal {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+[data-bs-theme="dark"] .rank-completed .rank-circle-minimal i {
+    color: #ffffff;
+}
+
+[data-bs-theme="dark"] .rank-completed .rank-name {
+    color: #10b981;
+}
+
+[data-bs-theme="dark"] .rank-completed .rank-qv {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Current rank */
+[data-bs-theme="dark"] .rank-current .rank-circle-minimal {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+    animation: pulse-rank 2s ease-in-out infinite;
+}
+
+[data-bs-theme="dark"] .rank-current .rank-circle-minimal i {
+    color: #ffffff;
+}
+
+[data-bs-theme="dark"] .rank-current .rank-name {
+    color: #f59e0b;
+    font-weight: 700;
+}
+
+[data-bs-theme="dark"] .rank-current .rank-qv {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Next rank */
+[data-bs-theme="dark"] .rank-next .rank-circle-minimal {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+[data-bs-theme="dark"] .rank-next .rank-circle-minimal i {
+    color: #ffffff;
+}
+
+[data-bs-theme="dark"] .rank-next .rank-name {
+    color: #3b82f6;
+}
+
+[data-bs-theme="dark"] .rank-next .rank-qv {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Locked ranks */
+[data-bs-theme="dark"] .rank-locked .rank-circle-minimal {
+    background: rgba(100, 116, 139, 0.2);
+    border: 2px solid rgba(100, 116, 139, 0.3);
+}
+
+[data-bs-theme="dark"] .rank-locked .rank-circle-minimal i {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+[data-bs-theme="dark"] .rank-locked .rank-name,
+[data-bs-theme="dark"] .rank-locked .rank-qv {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* Connector line */
+[data-bs-theme="dark"] .rank-connector {
+    background: rgba(100, 116, 139, 0.3);
+}
+
+[data-bs-theme="dark"] .rank-connector.active {
+    background: linear-gradient(90deg, #10b981 0%, #3b82f6 100%);
+    box-shadow: 0 1px 4px rgba(16, 185, 129, 0.3);
+}
+
+/* ===== LIGHT THEME ===== */
+[data-bs-theme="light"] .rank-roadmap-card {
+    background: #ffffff;
+    border: 1px solid rgba(218, 165, 32, 0.2);
+}
+
+/* Completed ranks */
+[data-bs-theme="light"] .rank-completed .rank-circle-minimal {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+[data-bs-theme="light"] .rank-completed .rank-circle-minimal i {
+    color: #ffffff;
+}
+
+[data-bs-theme="light"] .rank-completed .rank-name {
+    color: #059669;
+}
+
+[data-bs-theme="light"] .rank-completed .rank-qv {
+    color: #6B7280;
+}
+
+/* Current rank */
+[data-bs-theme="light"] .rank-current .rank-circle-minimal {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
+    animation: pulse-rank 2s ease-in-out infinite;
+}
+
+[data-bs-theme="light"] .rank-current .rank-circle-minimal i {
+    color: #ffffff;
+}
+
+[data-bs-theme="light"] .rank-current .rank-name {
+    color: #d97706;
+    font-weight: 700;
+}
+
+[data-bs-theme="light"] .rank-current .rank-qv {
+    color: #4B5563;
+}
+
+/* Next rank */
+[data-bs-theme="light"] .rank-next .rank-circle-minimal {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+[data-bs-theme="light"] .rank-next .rank-circle-minimal i {
+    color: #ffffff;
+}
+
+[data-bs-theme="light"] .rank-next .rank-name {
+    color: #2563eb;
+}
+
+[data-bs-theme="light"] .rank-next .rank-qv {
+    color: #6B7280;
+}
+
+/* Locked ranks */
+[data-bs-theme="light"] .rank-locked .rank-circle-minimal {
+    background: rgba(243, 244, 246, 1);
+    border: 2px solid rgba(209, 213, 219, 1);
+}
+
+[data-bs-theme="light"] .rank-locked .rank-circle-minimal i {
+    color: #9CA3AF;
+}
+
+[data-bs-theme="light"] .rank-locked .rank-name,
+[data-bs-theme="light"] .rank-locked .rank-qv {
+    color: #9CA3AF;
+}
+
+/* Connector line */
+[data-bs-theme="light"] .rank-connector {
+    background: #E5E7EB;
+}
+
+[data-bs-theme="light"] .rank-connector.active {
+    background: linear-gradient(90deg, #10b981 0%, #3b82f6 100%);
+    box-shadow: 0 1px 4px rgba(16, 185, 129, 0.2);
+}
+
+/* Pulse animation */
+@keyframes pulse-rank {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .rank-item-minimal {
+        min-width: 80px;
+    }
+
+    .rank-circle-minimal {
+        width: 50px;
+        height: 50px;
+    }
+
+    .rank-circle-minimal i {
+        font-size: 1.2rem;
+    }
+
+    .rank-name {
+        font-size: 0.75rem;
+    }
+
+    .rank-qv {
+        font-size: 0.65rem;
+    }
+
+    .rank-connector {
+        width: 30px;
+        margin-top: 25px;
+    }
 }

@@ -1,4 +1,5 @@
 <?php
+$tablePageLayout = true;
 include('header.php');
 
 $user_id = 0;
@@ -48,7 +49,8 @@ $statuses = ['', 'Start', 'Partner', 'Basic', 'Manager', 'Director', 'Gold Direc
 
                                 <div class="card-body">
 
-                                    <table class="table table-responsive-xl">
+                                    <div class="table-responsive">
+                                    <table class="table table-hover align-middle">
                                         <thead>
                                             <tr>
 												<th scope="col" class="text-center">#</th>
@@ -107,6 +109,7 @@ $statuses = ['', 'Start', 'Partner', 'Basic', 'Manager', 'Director', 'Gold Direc
 											?>
                                         </tbody>
                                     </table>
+                                    </div>
 
                                 </div>
                             </div>
@@ -115,7 +118,7 @@ $statuses = ['', 'Start', 'Partner', 'Basic', 'Manager', 'Director', 'Gold Direc
 					</div>
 
                     <!-- end row-->
-					
+
 					<div class="row">
                         <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
                             <div class="card mb-3">
@@ -124,7 +127,8 @@ $statuses = ['', 'Start', 'Partner', 'Basic', 'Manager', 'Director', 'Gold Direc
 								</div>
                                 <div class="card-body">
 
-                                    <table class="table table-responsive-xl">
+                                    <div class="table-responsive">
+                                    <table class="table table-hover align-middle">
                                         <thead>
                                             <tr>
 												<th scope="col" class="text-center">#</th>
@@ -166,7 +170,9 @@ $statuses = ['', 'Start', 'Partner', 'Basic', 'Manager', 'Director', 'Gold Direc
 											<?php
 											}
 											}
-											
+
+											// REMOVED: Matching bonus section
+											/*
 											$res = mysql_query("select * from matchingbonus where user_id='".$row['id']."' order by id desc");
 											if (mysql_num_rows($res) > 0) {
 											while ($rows = mysql_fetch_array($res)) {
@@ -181,9 +187,11 @@ $statuses = ['', 'Start', 'Partner', 'Basic', 'Manager', 'Director', 'Gold Direc
 											<?php
 											}
 											}
+											*/
 											?>
                                         </tbody>
                                     </table>
+                                    </div>
 
                                 </div>
                             </div>

@@ -857,6 +857,7 @@ if (is_file('assets/images/avatars/'.$row['id'].'.png')) $avatar = 'assets/image
         }
     }
   </style>
+</script>
 </head>
 
 <?php
@@ -1215,6 +1216,7 @@ $bodyClass = isset($tablePageLayout) && $tablePageLayout ? 'table-page' : '';
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
               <div class="d-flex align-items-center justify-content-between">
                 <ul class="navbar-nav gap-2 flex-row ms-auto align-items-center justify-content-center">
+                  <!-- Notifications Bell -->
                   <li class="nav-item nav-icon-hover-bg rounded-circle">
                     <a class="nav-link nav-icon-hover moon dark-layout" href="javascript:void(0)">
                       <i class="ri-moon-line"></i>

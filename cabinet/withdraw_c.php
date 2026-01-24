@@ -5,6 +5,7 @@
 // session_start(); // Убрано - вызывается в header.php
 include("db_connect.php");
 $title = 'Выводы';
+$tablePageLayout = true;
 include("header.php");
 if (isset($_GET['type'])) $type = mysql_escape_string($_GET['type']); else $type = -1;
 if (isset($_POST['f_search'])) $st = mysql_escape_string($_POST['f_search']); else $st = '';

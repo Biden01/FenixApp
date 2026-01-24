@@ -1,6 +1,7 @@
 <?php
 
 $title = 'Переводы';
+$tablePageLayout = true;
 include('header.php');
 
 	if (is_file('assets/images/avatars/'.$row['id'].'.png')) $avatar = 'assets/images/avatars/'.$row['id'].'.png'; else $avatar = 'assets/images/avatars/avatar.png';
@@ -40,7 +41,7 @@ include('header.php');
 									<h5 class="text-white mb-0">Входящие переводы</h5>
 								</div>
                                 <div class="card-body rounded-bottom">
-									<div class="">
+									<div class="table-responsive">
 									<table class="table table-hover border-warning border-opacity-10 align-middle">
 										<thead class="table-light text-dark fw-bold">
                                             <tr>
@@ -87,7 +88,7 @@ include('header.php');
 									<h5 class="text-white mb-0">Исходящие переводы</h5>
 								</div>
                                 <div class="card-body rounded-bottom">
-									<div class="">
+									<div class="table-responsive">
 									<table class="table table-hover border-warning border-opacity-10 align-middle">
 										<thead class="table-light text-dark fw-bold">
                                             <tr>

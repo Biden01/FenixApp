@@ -8,6 +8,7 @@ if ($_SESSION['login'] != '1') {
 }
 
 $title = "Склады";
+$tablePageLayout = true;
 include("header.php");
 
 if (isset($_POST['save_warehouse'])) {

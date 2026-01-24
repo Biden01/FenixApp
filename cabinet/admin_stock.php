@@ -6,6 +6,7 @@ session_start();
 $isAdmin = ($_SESSION['login'] == '1');
 
 $title = "Управление складом";
+$tablePageLayout = true;
 include("header.php");
 
 // Get current user

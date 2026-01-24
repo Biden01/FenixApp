@@ -3,6 +3,7 @@ include("db_connect.php");
 session_start();
 
 $title = "Назначение менеджеров складов";
+$tablePageLayout = true;
 include("header.php");
 
 // simple admin check, adjust to your logic

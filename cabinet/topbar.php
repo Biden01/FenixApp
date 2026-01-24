@@ -45,7 +45,7 @@
                         <i class='bx bx-moon fs-22'></i>
                     </button>
                 </div>
-				
+
 				<div class="ms-7 header-item d-sm-flex p-4">
                     <button type="button" class="btn btn-icon btn-topbar material-shadow-none btn-ghost-secondary rounded-circle">
                         <span class="badge bg-success"><?= intval($row['akwa']).' тг' ?></span>

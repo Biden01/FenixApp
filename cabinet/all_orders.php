@@ -1,5 +1,6 @@
 <?php
 $title = 'Заказы';
+$tablePageLayout = true;
 include("header.php");
 
 // current logged-in user row is usually in $row

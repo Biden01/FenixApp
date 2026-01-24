@@ -51,6 +51,7 @@ else {
 	<!-- BEGIN CSS for this page -->
     <link href="assets/css/pricing-tables_last.css" rel="stylesheet" type="text/css" />
     <!-- END CSS for this page -->
+</script>
 </head>
 
 <body class="adminbody">

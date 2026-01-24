@@ -1,6 +1,7 @@
 <?php
 
 $title = 'Бонусы';
+$tablePageLayout = true;
 include('header.php');
 
 $user_id = 0;

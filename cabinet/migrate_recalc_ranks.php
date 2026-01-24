@@ -69,7 +69,7 @@ q("CREATE TABLE IF NOT EXISTS bonus_transactions (
     receiver_id     BIGINT UNSIGNED NOT NULL,
     payer_id        BIGINT UNSIGNED NOT NULL,
     payer_login     VARCHAR(30) NOT NULL,
-    bonus_type      ENUM('referral','binary','matching','rank','other') NOT NULL,
+    bonus_type      ENUM('referral','binary','rank','other') NOT NULL,
     amount_money    DECIMAL(14,2) UNSIGNED NOT NULL DEFAULT 0.00,
     volume_qv       BIGINT UNSIGNED NOT NULL DEFAULT 0,
     product_status  TINYINT UNSIGNED NOT NULL DEFAULT 0,

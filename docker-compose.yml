@@ -35,7 +35,7 @@ services:
       MYSQL_ROOT_HOST: "%"
     volumes:
       - db_data:/var/lib/mysql
-      - ./abisorga_fenixcom_new_2026-01-18_14-34-59.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./abisorga_fenixcom_new_2026-01-21_21-18-25.sql:/docker-entrypoint-initdb.d/init.sql
     command: --sql_mode="" --default-time-zone='+05:00'
     networks:
       - fenix-network

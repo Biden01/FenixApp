@@ -1,6 +1,7 @@
 <?php
 
 $title = 'Бонусы';
+$tablePageLayout = true;
 include('header.php');
 
 $user_id = 0;
@@ -49,7 +50,8 @@ if (mysql_num_rows($resu) > 0) {
 								</div>
                                 <div class="card-body">
 
-                                    <table class="table table-responsive-xl">
+                                    <div class="table-responsive">
+                                    <table class="table table-hover align-middle">
                                         <thead>
                                             <tr>
 												<th scope="col" class="text-center">#</th>
@@ -91,7 +93,9 @@ if (mysql_num_rows($resu) > 0) {
 											<?php
 											}
 											}
-											
+
+											// REMOVED: Matching bonus section
+											/*
 											$res = mysql_query("select * from matchingbonus where user_id='".$row['id']."' order by id desc");
 											if (mysql_num_rows($res) > 0) {
 											while ($rows = mysql_fetch_array($res)) {
@@ -106,9 +110,11 @@ if (mysql_num_rows($resu) > 0) {
 											<?php
 											}
 											}
+											*/
 											?>
                                         </tbody>
                                     </table>
+                                    </div>
 
                                 </div>
                             </div>
@@ -125,12 +131,13 @@ if (mysql_num_rows($resu) > 0) {
 									<h5>Переводы</h5>
 								</div>
                                 <div class="card-body">
-								<div class="table table-responsive">
+								<div>
 									<form method="post" action="report.php">
 									<input type="text" class="form-control" name="f_search" placeholder="Введите логин партнера" value="<?= $st ?>">
 									<input type="submit" name="sub_btn" value="Поиск">
 									</form>
-                                    <table class="table table-responsive-xl">
+                                    <div class="table-responsive">
+                                    <table class="table table-hover align-middle">
                                         <thead>
                                             <tr>
 												<th scope="col" class="text-center">#</th>
@@ -160,6 +167,7 @@ if (mysql_num_rows($resu) > 0) {
 											?>
                                         </tbody>
                                     </table>
+                                    </div>
 
                                 </div>
                             </div>
@@ -176,8 +184,9 @@ if (mysql_num_rows($resu) > 0) {
 									<h5>Входящие переводы</h5>
 								</div>
                                 <div class="card-body">
-								<div class="table table-responsive">
-                                    <table class="table table-responsive-xl">
+								<div>
+                                    <div class="table-responsive">
+                                    <table class="table table-hover align-middle">
                                         <thead>
                                             <tr>
 												<th scope="col" class="text-center">#</th>
@@ -205,6 +214,7 @@ if (mysql_num_rows($resu) > 0) {
 											?>
                                         </tbody>
                                     </table>
+                                    </div>
 
                                 </div>
                             </div>
@@ -222,7 +232,8 @@ if (mysql_num_rows($resu) > 0) {
 								</div>
                                 <div class="card-body">
 
-                                    <table class="table table-responsive-xl">
+                                    <div class="table-responsive">
+                                    <table class="table table-hover align-middle">
                                         <thead>
                                             <tr>
 												<th scope="col" class="text-center">#</th>
@@ -264,6 +275,7 @@ if (mysql_num_rows($resu) > 0) {
 											?>
                                         </tbody>
                                     </table>
+                                    </div>
 
                                 </div>
                             </div>
@@ -281,7 +293,8 @@ if (mysql_num_rows($resu) > 0) {
 								</div>
                                 <div class="card-body">
 
-                                    <table class="table table-responsive-xl">
+                                    <div class="table-responsive">
+                                    <table class="table table-hover align-middle">
                                         <thead>
                                             <tr>
 												<th scope="col" class="text-center">#</th>
@@ -311,6 +324,7 @@ if (mysql_num_rows($resu) > 0) {
 											?>
                                         </tbody>
                                     </table>
+                                    </div>
 
                                 </div>
                             </div>

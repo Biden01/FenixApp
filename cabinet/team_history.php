@@ -1,4 +1,5 @@
 <?php
+$tablePageLayout = true;
 include('header.php');
 
 $user_id = 0;
@@ -113,7 +114,8 @@ function nodecount($node)   //Function to calculate leftcount
 
                                 <div class="card-body">
 
-                                    <table class="table table-responsive-xl">
+                                    <div class="table-responsive">
+                                    <table class="table table-hover align-middle">
                                         <thead>
                                             <tr>
 												<th scope="col" class="text-center">#</th>
@@ -145,6 +147,7 @@ function nodecount($node)   //Function to calculate leftcount
 											?>
                                         </tbody>
                                     </table>
+                                    </div>
 
                                 </div>
                             </div>

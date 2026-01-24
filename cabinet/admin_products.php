@@ -8,6 +8,7 @@ if ($_SESSION['login'] != '1') {
 }
 
 $title = "Товары";
+$tablePageLayout = true;
 include("header.php");
 // here you can check admin rights
 

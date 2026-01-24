@@ -318,7 +318,7 @@ WHERE t.user_login = '".$array['login']."'");
 */
 	$total_bonus = mysql_result(mysql_query("select sum(amount) as total from m_transfer where login_id=".$row['id']),0);
 	$total_bonus += mysql_result(mysql_query("select sum(totalkzt) as total from binarybonus where user_id=".$row['id']),0);
-	$line1 = mysql_result(mysql_query("select total from matchingbonus where user_id=".$row['id']." and YEARWEEK(post_date,1)=YEARWEEK(CURDATE(),1) limit 0,1"),0);
+	// $line1 = mysql_result(mysql_query("select total from matchingbonus where user_id=".$row['id']." and YEARWEEK(post_date,1)=YEARWEEK(CURDATE(),1) limit 0,1"),0); // REMOVED: matching bonus
 
 ?>
 

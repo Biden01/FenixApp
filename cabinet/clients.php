@@ -69,6 +69,7 @@ function is_in_binary($st, $m) {
 	return $flag_s;
 }
 
+$tablePageLayout = true;
 include("header.php");
 ?>
 <script>

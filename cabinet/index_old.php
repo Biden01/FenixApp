@@ -211,8 +211,8 @@ WHERE t.user_login = '".$array['login']."'");
 			$total_rang = $milestone[$rang+1];
 			$remaining = $milestone[$rang+1]-min($left_all,$right_all);
 			$total_m = 0;
-			/*if ($rang == 3) {
-				$res_m = mysql_query("select * from users where sponsor=".$row['id']);	
+			/*if ($rang == 4) { // Silver (old rank 3, now rank 4)
+				$res_m = mysql_query("select * from users where sponsor=".$row['id']);
 				if (mysql_num_rows($res_m) > 0) {
 					while ($row_m = mysql_fetch_array($row_m)) {
 						$user_id_m = mysql_result(mysql_query("select user_id from matrix_v where login_id=".$row_m['id']));
@@ -223,7 +223,7 @@ WHERE t.user_login = '".$array['login']."'");
 					}
 				}
 			}
-			if ($rang == 4) {
+			if ($rang == 5) { // Gold (old rank 4, now rank 5)
 				$res_m = mysql_query("select * from users where sponsor=".$row['id']);	
 				if (mysql_num_rows($res_m) > 0) {
 					while ($row_m = mysql_fetch_array($res_m)) {
@@ -248,46 +248,50 @@ WHERE t.user_login = '".$array['login']."'");
 			if ($rang > $row['rang']) {
 				$r_bonus = 0;
 				if ($rang == 1) {
-					$r_premiya = '3 товара';
+					$r_premiya = '1 товар';
 					$r_bonus = 0;
 				}
 				if ($rang == 2) {
+					$r_premiya = '3 товара';
+					$r_bonus = 0;
+				}
+				if ($rang == 3) {
 					$r_premiya = '2 товара + 70000 тг';
 					$r_bonus = 70000;
 				}
-				if ($rang == 3) {
+				if ($rang == 4) {
 					$r_premiya = '2 товара + 250000 тг';
 					$r_bonus = 250000;
 				}
-				if ($rang == 4) {
+				if ($rang == 5) {
 					$r_premiya = '600000 тг';
 					$r_bonus = 600000;
 				}
-				if ($rang == 5) {
+				if ($rang == 6) {
 					$r_premiya = 'Путешествие на 1-го';
 					$r_bonus = 0;
 				}
-				if ($rang == 6) {
+				if ($rang == 7) {
 					$r_premiya = 'Путешествие на 2-х';
 					$r_bonus = 0;
 				}
-				if ($rang == 7) {
+				if ($rang == 8) {
 					$r_premiya = 'Авто с салона - 25000 QV';
 					$r_bonus = 0;
 				}
-				if ($rang == 8) {
+				if ($rang == 9) {
 					$r_premiya = '2-х комн. квартира - 45000 QV';
 					$r_bonus = 60000000;
 				}
-				if ($rang == 9) {
+				if ($rang == 10) {
 					$r_premiya = '120000 QV';
 					$r_bonus = 130000000;
 				}
-				if ($rang == 10) {
+				if ($rang == 11) {
 					$r_premiya = '300000 QV';
 					$r_bonus = 150000000;
 				}
-				if ($rang == 11) {
+				if ($rang == 12) {
 					$r_premiya = '350000 QV';
 					$r_bonus = 150000000;
 				}
@@ -331,7 +335,7 @@ WHERE t.user_login = '".$array['login']."'");
 */
 	$total_bonus = mysql_result(mysql_query("select sum(amount) as total from m_transfer where login_id=".$row['id']),0);
 	$total_bonus += mysql_result(mysql_query("select sum(totalkzt) as total from binarybonus where user_id=".$row['id']),0);
-	$line1 = mysql_result(mysql_query("select total from matchingbonus where user_id=".$row['id']." and YEARWEEK(post_date,1)=YEARWEEK(CURDATE(),1) limit 0,1"),0);
+	// $line1 = mysql_result(mysql_query("select total from matchingbonus where user_id=".$row['id']." and YEARWEEK(post_date,1)=YEARWEEK(CURDATE(),1) limit 0,1"),0); // REMOVED: matching bonus
 
 ?>
 

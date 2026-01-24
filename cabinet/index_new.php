@@ -289,7 +289,7 @@ function nodecountall($node)   //Function to calculate leftcount
 		}
 	}
 */
-	$line1 = mysql_result(mysql_query("select total from matchingbonus where user_id=".$row['id']." and YEARWEEK(post_date,1)=YEARWEEK(CURDATE(),1) limit 0,1"),0);
+	// $line1 = mysql_result(mysql_query("select total from matchingbonus where user_id=".$row['id']." and YEARWEEK(post_date,1)=YEARWEEK(CURDATE(),1) limit 0,1"),0); // REMOVED: matching bonus
 
 ?>
 
@@ -578,10 +578,13 @@ $blue:    #22659c;
 																<th class="ps-0" scope="row">Бинарный бонус:</th>
 																<td class="text-muted"><?= min($left+$row['leftsum'], $right+$row['rightsum'])*$rates[$row['status2']] ?> QV</td>
 															</tr>
+															<?php // REMOVED: Matching bonus display ?>
+															<!--
 															<tr>
 																<th class="ps-0" scope="row">Матчинг бонус (за неделю):</th>
 																<td class="text-muted"><?= $row['matching'] ?> QV</td>
 															</tr>
+															-->
 															<tr>
 																<th class="ps-0" scope="row">До следуюшего статуса осталось:</th>
 																<td class="text-muted"><?= $remaining ?> QV</td>

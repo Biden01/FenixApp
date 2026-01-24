@@ -11,6 +11,7 @@ if ($_SESSION['login'] != '1') {
 
  // should set up mysql_* connection and charset
 include "binary_helpers.php";
+$tablePageLayout = true;
 include("header.php");
 
 function q($sql) {
@@ -284,6 +285,7 @@ if (!empty($_GET['user_id']) || !empty($_GET['login'])) {
 <div class="card mb-3">
     <div class="card-body">
     <h5 class="card-title text-primary">Проверка объемов веток (lifetime, из binary_tree + m_transfer)</h5>
+    <div class="table-responsive">
     <table class="table table-bordered">
         <tr>
             <th></th>
@@ -301,6 +303,7 @@ if (!empty($_GET['user_id']) || !empty($_GET['login'])) {
             <td><?= $summary ? (float)$summary['right_total_qv'] : '-' ?></td>
         </tr>
     </table>
+    </div>
     <small class="text-muted">
         Если цифры слева и справа совпадают (или почти, если были старые ошибки),
         значит структура и user_rank_progress согласованы.
